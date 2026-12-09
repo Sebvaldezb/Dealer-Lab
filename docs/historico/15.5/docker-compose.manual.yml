@@ -1,0 +1,43 @@
+# DIGVE 15.5 - migración del ensayo manual; instalación limpia en 15.6.
+name: dealerlab-ensayo
+services:
+  mysql01:
+    image: mysql:8.0
+    container_name: mysql01-ensayo-compose
+    env_file: .env.manual.mysql
+    ports:
+      - '127.0.0.1:3309:3306'
+    volumes:
+      - datos:/var/lib/mysql
+    networks:
+      - red01
+    healthcheck:
+      test: ['CMD-SHELL', 'MYSQL_PWD="$$MYSQL_PASSWORD" mysql --protocol=TCP -h127.0.0.1 -u"$$MYSQL_USER" "$$MYSQL_DATABASE" -Nse "SELECT 1 FROM juegos LIMIT 1" >/dev/null']
+      interval: 5s
+      timeout: 5s
+      retries: 30
+      start_period: 20s
+    restart: unless-stopped
+  app:
+    image: app01:1
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: appContainer
+    env_file: .env.manual.app
+    ports:
+      - '127.0.0.1:4001:4000'
+    networks:
+      - red01
+    depends_on:
+      mysql01:
+        condition: service_healthy
+    restart: unless-stopped
+networks:
+  red01:
+    external: true
+    name: red01
+volumes:
+  datos:
+    external: true
+    name: dealerlab_compose_data

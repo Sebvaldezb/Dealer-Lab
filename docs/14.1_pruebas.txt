@@ -1,0 +1,913 @@
+
+> dealerlab@1.0.0 test
+> node --test
+
+TAP version 13
+# Subtest: token persiste en la pestaña y se elimina al cerrar sesión
+ok 1 - token persiste en la pestaña y se elimina al cerrar sesión
+  ---
+  duration_ms: 17.533114
+  type: 'test'
+  ...
+# Subtest: almacenamiento bloqueado no impide usar la aplicación
+ok 2 - almacenamiento bloqueado no impide usar la aplicación
+  ---
+  duration_ms: 2.284805
+  type: 'test'
+  ...
+# Subtest: restauración consulta el servidor y recupera el perfil real
+ok 3 - restauración consulta el servidor y recupera el perfil real
+  ---
+  duration_ms: 2.970883
+  type: 'test'
+  ...
+# Subtest: token ausente no consulta el servidor
+ok 4 - token ausente no consulta el servidor
+  ---
+  duration_ms: 0.259586
+  type: 'test'
+  ...
+# Subtest: token vencido o revocado no restaura la sesión
+ok 5 - token vencido o revocado no restaura la sesión
+  ---
+  duration_ms: 1.310269
+  type: 'test'
+  ...
+# Subtest: fallo temporal de conexión permite reintentar sin perder el token
+ok 6 - fallo temporal de conexión permite reintentar sin perder el token
+  ---
+  duration_ms: 0.326803
+  type: 'test'
+  ...
+# Subtest: perfil inválido no autoriza el acceso
+ok 7 - perfil inválido no autoriza el acceso
+  ---
+  duration_ms: 0.284932
+  type: 'test'
+  ...
+# Subtest: registro público rechaza campos de rol, estado y versión
+ok 8 - registro público rechaza campos de rol, estado y versión
+  ---
+  duration_ms: 1.353734
+  type: 'test'
+  ...
+# Subtest: registro público admite únicamente el formulario esperado
+ok 9 - registro público admite únicamente el formulario esperado
+  ---
+  duration_ms: 0.705573
+  type: 'test'
+  ...
+# Subtest: alta reutiliza bcrypt y fija rol participante en SQL
+ok 10 - alta reutiliza bcrypt y fija rol participante en SQL
+  ---
+  duration_ms: 3.881083
+  type: 'test'
+  ...
+# Subtest: contraseña inválida y correo duplicado se rechazan
+ok 11 - contraseña inválida y correo duplicado se rechazan
+  ---
+  duration_ms: 4.612659
+  type: 'test'
+  ...
+# Subtest: rutas mantienen autorización administrativa y limitador separado de registro
+ok 12 - rutas mantienen autorización administrativa y limitador separado de registro
+  ---
+  duration_ms: 0.552255
+  type: 'test'
+  ...
+# Administración integral: commit simulado
+# Subtest: sin actor autenticado se rechaza antes de consultar
+ok 13 - sin actor autenticado se rechaza antes de consultar
+  ---
+  duration_ms: 1.187458
+  type: 'test'
+  ...
+# Subtest: participante, administrador inactivo y actor inexistente no pueden acceder a ninguna consulta
+ok 14 - participante, administrador inactivo y actor inexistente no pueden acceder a ninguna consulta
+  ---
+  duration_ms: 2.18859
+  type: 'test'
+  ...
+# Subtest: consultas globales preservan proyección y sustituyen únicamente usuario; excluyen records
+ok 15 - consultas globales preservan proyección y sustituyen únicamente usuario; excluyen records
+  ---
+  duration_ms: 0.279619
+  type: 'test'
+  ...
+# Subtest: resumen agrega actividades sin exponer datos individuales
+ok 16 - resumen agrega actividades sin exponer datos individuales
+  ---
+  duration_ms: 1.947184
+  type: 'test'
+  ...
+# Subtest: periodo inválido rechazado
+ok 17 - periodo inválido rechazado
+  ---
+  duration_ms: 0.279674
+  type: 'test'
+  ...
+# Subtest: búsqueda parametrizada, caracteres LIKE escapados y paginación
+ok 18 - búsqueda parametrizada, caracteres LIKE escapados y paginación
+  ---
+  duration_ms: 1.427797
+  type: 'test'
+  ...
+# Subtest: IDs inválidos y participantes ausentes se rechazan
+ok 19 - IDs inválidos y participantes ausentes se rechazan
+  ---
+  duration_ms: 0.8256
+  type: 'test'
+  ...
+# Subtest: rendimiento individual utiliza todas las fuentes con ID objetivo, no del administrador
+ok 20 - rendimiento individual utiliza todas las fuentes con ID objetivo, no del administrador
+  ---
+  duration_ms: 0.477454
+  type: 'test'
+  ...
+# Subtest: competencias conserva 33 perfiles y no califica ausencias
+ok 21 - competencias conserva 33 perfiles y no califica ausencias
+  ---
+  duration_ms: 0.963176
+  type: 'test'
+  ...
+# Subtest: truncamiento global advertido
+ok 22 - truncamiento global advertido
+  ---
+  duration_ms: 25.403676
+  type: 'test'
+  ...
+# Subtest: fallo de commit no devuelve datos
+ok 23 - fallo de commit no devuelve datos
+  ---
+  duration_ms: 1.540794
+  type: 'test'
+  ...
+# Subtest: CSV escapa comillas, separadores y fórmulas
+ok 24 - CSV escapa comillas, separadores y fórmulas
+  ---
+  duration_ms: 17.589973
+  type: 'test'
+  ...
+# OK: 8 escenarios dirigidos, 3 validaciones de datos incompletos y 243 combinaciones de competencias.
+# Subtest: pruebas/aprendizajeAdaptativo.test.mjs
+ok 3 - pruebas/aprendizajeAdaptativo.test.mjs
+  ---
+  duration_ms: 86.017465
+  type: 'test'
+  ...
+# {"configuraciones":60,"escenariosDinamicos":3000,"liquidacionesIndependientes":11848,"anticipadasExcluidasDePendientes":844,"casosGuiados":5}
+# Subtest: pruebas/auditoriaCasino.test.mjs
+ok 4 - pruebas/auditoriaCasino.test.mjs
+  ---
+  duration_ms: 859.906048
+  type: 'test'
+  ...
+# Evaluación práctica: commit simulado
+# Subtest: al alcanzar el límite, el 409 confirma el cierre del intento vencido
+ok 27 - al alcanzar el límite, el 409 confirma el cierre del intento vencido
+  ---
+  duration_ms: 4.745288
+  type: 'test'
+  ...
+# Subtest: fallo de commit no anuncia rechazo confirmado ni guarda el cierre
+ok 28 - fallo de commit no anuncia rechazo confirmado ni guarda el cierre
+  ---
+  duration_ms: 2.406215
+  type: 'test'
+  ...
+# Subtest: cada endpoint digital comprueba rol y cuenta activa
+ok 29 - cada endpoint digital comprueba rol y cuenta activa
+  ---
+  duration_ms: 5.903294
+  type: 'test'
+  ...
+# Subtest: usuario activo no consulta, responde ni cierra un intento ajeno
+ok 30 - usuario activo no consulta, responde ni cierra un intento ajeno
+  ---
+  duration_ms: 0.909902
+  type: 'test'
+  ...
+# Subtest: respuesta exactamente en el límite no cambia la nota ni el informe cerrado
+ok 31 - respuesta exactamente en el límite no cambia la nota ni el informe cerrado
+  ---
+  duration_ms: 0.722082
+  type: 'test'
+  ...
+# Subtest: integración de 25 perfiles digitales y 8 físicos con calificación y cobertura
+ok 32 - integración de 25 perfiles digitales y 8 físicos con calificación y cobertura
+  ---
+  duration_ms: 94.940195
+  type: 'test'
+  ...
+# Error interno de API no gestionado.
+# Subtest: API dinámica impide caché y sniffing, incluso en login
+ok 33 - API dinámica impide caché y sniffing, incluso en login
+  ---
+  duration_ms: 1.408742
+  type: 'test'
+  ...
+# Subtest: JSON malformado y tamaño excesivo devuelven JSON sin eco del cuerpo
+ok 34 - JSON malformado y tamaño excesivo devuelven JSON sin eco del cuerpo
+  ---
+  duration_ms: 0.521695
+  type: 'test'
+  ...
+# Subtest: errores inesperados no exponen SQL, tokens ni trazas
+ok 35 - errores inesperados no exponen SQL, tokens ni trazas
+  ---
+  duration_ms: 1.512346
+  type: 'test'
+  ...
+# Subtest: respeta errores de cliente y delega si ya se enviaron cabeceras
+ok 36 - respeta errores de cliente y delega si ya se enviaron cabeceras
+  ---
+  duration_ms: 0.294443
+  type: 'test'
+  ...
+# Subtest: api.js es un módulo ES válido, sin exportaciones duplicadas
+ok 37 - api.js es un módulo ES válido, sin exportaciones duplicadas
+  ---
+  duration_ms: 95.852623
+  type: 'test'
+  ...
+# Subtest: npm test ejecuta el runner y el ejemplo de configuración no contiene secretos
+ok 38 - npm test ejecuta el runner y el ejemplo de configuración no contiene secretos
+  ---
+  duration_ms: 0.887647
+  type: 'test'
+  ...
+# OK {"rondas":1200,"manosComparadas":4256,"botesIndependientes":2604,"pagosConDatosExtraRechazados":2604,"lecciones":26,"bloques":142,"preguntas":38,"tarjetas":104,"vinculosAdaptativos":5}
+# Subtest: pruebas/auditoriaHoldem.test.mjs
+ok 7 - pruebas/auditoriaHoldem.test.mjs
+  ---
+  duration_ms: 6865.566415
+  type: 'test'
+  ...
+# OK auditoría: 2197 combinaciones de suma/soft, 8 liquidaciones, 13 bonos, 4001 importes de fichas, 7 rechazos de informes y prioridad de ronda.
+# Subtest: pruebas/auditoriaSimuladorBlackjack.test.cjs
+ok 8 - pruebas/auditoriaSimuladorBlackjack.test.cjs
+  ---
+  duration_ms: 3089.976894
+  type: 'test'
+  ...
+# OK: 2371 manos, pagos por fichas, retiro, devolución, cambio de modo, limpieza y centavos.
+# Subtest: pruebas/bandejaCasino.test.mjs
+ok 9 - pruebas/bandejaCasino.test.mjs
+  ---
+  duration_ms: 169.664744
+  type: 'test'
+  ...
+# Subtest: protección de administrador para todas las operaciones
+ok 42 - protección de administrador para todas las operaciones
+  ---
+  duration_ms: 4.880246
+  type: 'test'
+  ...
+# Subtest: identificadores, claves y tipos no permitidos
+ok 43 - identificadores, claves y tipos no permitidos
+  ---
+  duration_ms: 9.408629
+  type: 'test'
+  ...
+# Subtest: listado paginado con LIKE escapado y tabla en lista blanca
+ok 44 - listado paginado con LIKE escapado y tabla en lista blanca
+  ---
+  duration_ms: 1.490368
+  type: 'test'
+  ...
+# Subtest: consulta de intentos y evaluaciones no cambia notas
+ok 45 - consulta de intentos y evaluaciones no cambia notas
+  ---
+  duration_ms: 0.920193
+  type: 'test'
+  ...
+# Subtest: crear lección utiliza referencias válidas y versión 1
+ok 46 - crear lección utiliza referencias válidas y versión 1
+  ---
+  duration_ms: 0.978766
+  type: 'test'
+  ...
+# Subtest: rechazar variante ajena o inactiva
+ok 47 - rechazar variante ajena o inactiva
+  ---
+  duration_ms: 0.463665
+  type: 'test'
+  ...
+# Subtest: versionar lección preserva fila anterior y la desactiva
+ok 48 - versionar lección preserva fila anterior y la desactiva
+  ---
+  duration_ms: 1.011017
+  type: 'test'
+  ...
+# Subtest: versionar variante conserva pagos previos y versión anterior activa
+ok 49 - versionar variante conserva pagos previos y versión anterior activa
+  ---
+  duration_ms: 0.762427
+  type: 'test'
+  ...
+# Subtest: no desactivar variante con dependencias activas
+ok 50 - no desactivar variante con dependencias activas
+  ---
+  duration_ms: 1.654809
+  type: 'test'
+  ...
+# Subtest: protección de juegos canónicos y ejercicios del motor
+ok 51 - protección de juegos canónicos y ejercicios del motor
+  ---
+  duration_ms: 13.434895
+  type: 'test'
+  ...
+# Subtest: versionar ejercicio manual registra el vínculo, conserva historial
+ok 52 - versionar ejercicio manual registra el vínculo, conserva historial
+  ---
+  duration_ms: 1.980456
+  type: 'test'
+  ...
+# Subtest: no permitir una segunda rama de versiones de ejercicios
+ok 53 - no permitir una segunda rama de versiones de ejercicios
+  ---
+  duration_ms: 2.018026
+  type: 'test'
+  ...
+# Subtest: rollback ante fallo en segunda escritura de pagos
+ok 54 - rollback ante fallo en segunda escritura de pagos
+  ---
+  duration_ms: 0.301752
+  type: 'test'
+  ...
+# Subtest: rutas administrativas tienen autenticación y autorización y la conexión es pool
+ok 55 - rutas administrativas tienen autenticación y autorización y la conexión es pool
+  ---
+  duration_ms: 0.403069
+  type: 'test'
+  ...
+# OK: 1000 evaluaciones, 10000 preguntas; reproducibilidad, respuestas ocultas, puntuación y criterio de dominio.
+# Subtest: pruebas/competenciasBlackjack.test.mjs
+ok 11 - pruebas/competenciasBlackjack.test.mjs
+  ---
+  duration_ms: 2005.471419
+  type: 'test'
+  ...
+# OK: 9 escenarios del controlador aislado (conexión MySQL simulada).
+# Subtest: pruebas/competenciasController.test.cjs
+ok 12 - pruebas/competenciasController.test.cjs
+  ---
+  duration_ms: 53.687511
+  type: 'test'
+  ...
+# OK: 1000 evaluaciones, 10000 preguntas, 1024 combinaciones adaptativas, 5 focos y repasos vencidos.
+# Subtest: pruebas/competenciasHoldem.test.mjs
+ok 13 - pruebas/competenciasHoldem.test.mjs
+  ---
+  duration_ms: 1153.279375
+  type: 'test'
+  ...
+# OK: evaluaciones independientes, reanudación, calificación, autorización por propietario, rechazo cruzado y dominio persistente (MySQL simulado).
+# Subtest: pruebas/competenciasHoldemController.test.cjs
+ok 14 - pruebas/competenciasHoldemController.test.cjs
+  ---
+  duration_ms: 83.115919
+  type: 'test'
+  ...
+# OK: 2500 ejercicios; configuración validada, generación progresiva, cuenta regresiva, expiración exacta, récords comparables y privados, práctica libre, cierre anticipado e idempotencia (MySQL simulado).
+# Subtest: pruebas/configuracionEntrenamiento.test.cjs
+ok 15 - pruebas/configuracionEntrenamiento.test.cjs
+  ---
+  duration_ms: 523.084362
+  type: 'test'
+  ...
+# OK: 41 comprobaciones de teclado, formato, avance y protección contra estados obsoletos.
+# Subtest: pruebas/entradaCompetencias.test.mjs
+ok 16 - pruebas/entradaCompetencias.test.mjs
+  ---
+  duration_ms: 61.220412
+  type: 'test'
+  ...
+# OK: 5000 ejercicios nuevos; objetivos y validación física.
+# Subtest: pruebas/entrenamientoAmpliado.test.cjs
+ok 17 - pruebas/entrenamientoAmpliado.test.cjs
+  ---
+  duration_ms: 2047.561759
+  type: 'test'
+  ...
+# OK: 15000 ejercicios nuevos, 138 posiciones de ruleta, 15 entrenadores, bonos y botes contrastados.
+# {"bj_acumulado":24,"bj_dealer":2,"bj_split_doble":238,"bj_par":6,"bj_lucky":14,"bj_seguro":101,"ruleta_reconocer":5,"ruleta_combinadas":481,"ruleta_externas":216,"holdem_categoria":10,"holdem_botes":204,"ultimate_play":3,"ultimate_blind":92,"ultimate_trips":101,"chipeo_cambio":72}
+# Subtest: pruebas/entrenamientoAvanzado.test.cjs
+ok 18 - pruebas/entrenamientoAvanzado.test.cjs
+  ---
+  duration_ms: 3922.417347
+  type: 'test'
+  ...
+# OK: 5000 ejercicios, 8000 manos para resolución, 400 pagos 3:2 y 140 productos de ruleta.
+# Subtest: pruebas/entrenamientoMotor.test.cjs
+ok 19 - pruebas/entrenamientoMotor.test.cjs
+  ---
+  duration_ms: 312.661748
+  type: 'test'
+  ...
+# OK Rúbrica completa chipeo_20x10
+# OK Rúbrica completa chipeo_10x20
+# OK Rúbrica completa stacks
+# OK Rúbrica completa corte_fichas
+# OK Rúbrica completa barajeo
+# OK Rúbrica completa corte_baraja
+# OK Rúbrica completa reparto
+# OK Rúbrica completa manejo_cartas
+# OK Protocolos independientes
+# OK Límite 90 segundos exacto
+# OK No aprueba si falta un stack o hay errores
+# OK Rechaza datos incompatibles, criterios faltantes y modo inválido
+# OK Ignora calificación y duración enviadas por cliente
+# OK controlador: roles, aislamiento, estados, reintentos, cronómetro, cancelación e inmutabilidad (MySQL simulado)
+# 14 grupos correctos
+# Subtest: pruebas/evaluacionFisica.test.cjs
+ok 20 - pruebas/evaluacionFisica.test.cjs
+  ---
+  duration_ms: 65.049766
+  type: 'test'
+  ...
+# OK 10 intentos completos sin pistas: sumas
+# OK 10 intentos completos sin pistas: manos
+# OK 10 intentos completos sin pistas: pagos
+# OK 10 intentos completos sin pistas: ruleta
+# OK 10 intentos completos sin pistas: mesa
+# OK 10 intentos completos sin pistas: liquidacion
+# OK 10 intentos completos sin pistas: ruleta_pagos
+# OK 10 intentos completos sin pistas: denominaciones
+# OK 10 intentos completos sin pistas: holdem_showdown
+# OK 10 intentos completos sin pistas: ultimate_ante
+# OK 10 intentos completos sin pistas: bj_acumulado
+# OK 10 intentos completos sin pistas: bj_dealer
+# OK 10 intentos completos sin pistas: bj_split_doble
+# OK 10 intentos completos sin pistas: bj_par
+# OK 10 intentos completos sin pistas: bj_lucky
+# OK 10 intentos completos sin pistas: bj_seguro
+# OK 10 intentos completos sin pistas: ruleta_reconocer
+# OK 10 intentos completos sin pistas: ruleta_combinadas
+# OK 10 intentos completos sin pistas: ruleta_externas
+# OK 10 intentos completos sin pistas: holdem_categoria
+# OK 10 intentos completos sin pistas: holdem_botes
+# OK 10 intentos completos sin pistas: ultimate_play
+# OK 10 intentos completos sin pistas: ultimate_blind
+# OK 10 intentos completos sin pistas: ultimate_trips
+# OK 10 intentos completos sin pistas: chipeo_cambio
+# OK 80% aprueba, omitidas cuentan como cero
+# OK 70% no aprueba
+# OK respuesta tardía no se registra
+# OK orden inválido y reintento idempotente
+# OK abandono no aprueba aunque supere mínimo
+# OK examen no acepta perfiles manipulados
+# OK 25 perfiles digitales y 5 disciplinas; perfiles originales sin cambios
+# OK Mesa: siete decisiones completas, sin pista ni aprobación parcial
+# OK Ruleta: no exponer multiplicador del tipo de apuesta
+# OK controlador simulado: autenticación por propietario, reanudación, intento único, vencimiento y límite
+# 35 grupos de pruebas exitosos.
+# Subtest: pruebas/evaluacionPractica.test.cjs
+ok 21 - pruebas/evaluacionPractica.test.cjs
+  ---
+  duration_ms: 810.012317
+  type: 'test'
+  ...
+# {
+#   "rondas": 6000,
+#   "manos": 23602,
+#   "especiales": 2358,
+#   "divididas": 2952,
+#   "dobles": 1872,
+#   "pagos": 6000,
+#   "casos": 6000,
+#   "tiposDeCaso": 9,
+#   "ejerciciosSinRepetir": 750
+# }
+# Subtest: pruebas/generadorBlackjack.test.mjs
+ok 22 - pruebas/generadorBlackjack.test.mjs
+  ---
+  duration_ms: 1658.00818
+  type: 'test'
+  ...
+# Subtest: administrador crea otro administrador con bcrypt y sin exponer hash
+ok 68 - administrador crea otro administrador con bcrypt y sin exponer hash
+  ---
+  duration_ms: 2.851277
+  type: 'test'
+  ...
+# Subtest: alta administrativa también admite participante
+ok 69 - alta administrativa también admite participante
+  ---
+  duration_ms: 0.456293
+  type: 'test'
+  ...
+# Subtest: participante no puede gestionar cuentas ajenas
+ok 70 - participante no puede gestionar cuentas ajenas
+  ---
+  duration_ms: 0.206806
+  type: 'test'
+  ...
+# Subtest: contraseña actual incorrecta devuelve 403 sin escribir ni cerrar sesión
+ok 71 - contraseña actual incorrecta devuelve 403 sin escribir ni cerrar sesión
+  ---
+  duration_ms: 0.558769
+  type: 'test'
+  ...
+# Subtest: token revocado o actor inactivo no autoriza una operación
+ok 72 - token revocado o actor inactivo no autoriza una operación
+  ---
+  duration_ms: 0.772256
+  type: 'test'
+  ...
+# Subtest: campos restringidos y rol desconocido se rechazan
+ok 73 - campos restringidos y rol desconocido se rechazan
+  ---
+  duration_ms: 0.91138
+  type: 'test'
+  ...
+# Subtest: correo duplicado devuelve conflicto y rollback
+ok 74 - correo duplicado devuelve conflicto y rollback
+  ---
+  duration_ms: 0.454663
+  type: 'test'
+  ...
+# Subtest: edición de administrador conserva su rol y versión de sesión
+ok 75 - edición de administrador conserva su rol y versión de sesión
+  ---
+  duration_ms: 0.656114
+  type: 'test'
+  ...
+# Subtest: no permite desactivar la cuenta propia, incluso con otro administrador activo
+ok 76 - no permite desactivar la cuenta propia, incluso con otro administrador activo
+  ---
+  duration_ms: 1.289559
+  type: 'test'
+  ...
+# Subtest: desactivar y reactivar otro administrador revoca tokens y conserva filas
+ok 77 - desactivar y reactivar otro administrador revoca tokens y conserva filas
+  ---
+  duration_ms: 1.447086
+  type: 'test'
+  ...
+# Subtest: desactivar alumno conserva registro y versiona token
+ok 78 - desactivar alumno conserva registro y versiona token
+  ---
+  duration_ms: 2.481616
+  type: 'test'
+  ...
+# Subtest: reset de tercero invalida sesión y nunca cambia rol
+ok 79 - reset de tercero invalida sesión y nunca cambia rol
+  ---
+  duration_ms: 0.803149
+  type: 'test'
+  ...
+# Subtest: participante cambia su contraseña solo para sí mismo
+ok 80 - participante cambia su contraseña solo para sí mismo
+  ---
+  duration_ms: 0.468356
+  type: 'test'
+  ...
+# Subtest: cambio propio rechaza misma contraseña o ID inyectado
+ok 81 - cambio propio rechaza misma contraseña o ID inyectado
+  ---
+  duration_ms: 0.269675
+  type: 'test'
+  ...
+# Subtest: conflicto de bloqueo revierte escritura
+ok 82 - conflicto de bloqueo revierte escritura
+  ---
+  duration_ms: 0.479445
+  type: 'test'
+  ...
+# Subtest: rutas sensibles autenticadas y limitadas; interfaz no habilita auto-desactivación
+ok 83 - rutas sensibles autenticadas y limitadas; interfaz no habilita auto-desactivación
+  ---
+  duration_ms: 0.782904
+  type: 'test'
+  ...
+# OK: 5000 calles, 38148 acciones, 9752 aperturas/subidas, 619 devoluciones; casos dirigidos.
+# Subtest: pruebas/holdemApuestas.test.mjs
+ok 24 - pruebas/holdemApuestas.test.mjs
+  ---
+  duration_ms: 435.862485
+  type: 'test'
+  ...
+# {"mesas":5000,"botes":15725,"devoluciones":1697,"empates":749,"reaperturas":1000,"guiados":4}
+# Subtest: pruebas/holdemBotesLaterales.test.mjs
+ok 25 - pruebas/holdemBotesLaterales.test.mjs
+  ---
+  duration_ms: 4021.054558
+  type: 'test'
+  ...
+# OK: 17 plantillas, 1700 instancias, 700 colas sin duplicados internos, 6 categorías.
+# Subtest: pruebas/holdemIncidencias.test.mjs
+ok 26 - pruebas/holdemIncidencias.test.mjs
+  ---
+  duration_ms: 100.313557
+  type: 'test'
+  ...
+# OK: 2,598,960 manos de cinco cartas, 1,000 mesas y casos dirigidos.
+# Subtest: pruebas/holdemManos.test.mjs
+ok 27 - pruebas/holdemManos.test.mjs
+  ---
+  duration_ms: 8006.527732
+  type: 'test'
+  ...
+# OK {"mesas":2400,"acciones":27223,"allin":5592,"showdowns":2264,"folds":136,"excedentes":836,"laterales":2700,"empates":219,"erroresRechazados":78015}
+# Subtest: pruebas/holdemRonda.test.mjs
+ok 28 - pruebas/holdemRonda.test.mjs
+  ---
+  duration_ms: 11826.70524
+  type: 'test'
+  ...
+# OK: 441 configuraciones exhaustivas, 7098 cartas en ellas, 1000 procedimientos aleatorios y 1000 casos de acciones.
+# Subtest: pruebas/holdemTurnos.test.mjs
+ok 29 - pruebas/holdemTurnos.test.mjs
+  ---
+  duration_ms: 144.762173
+  type: 'test'
+  ...
+# OK: atajos protegidos, selección de sonidos, destinos de vuelos en pantalla completa, volumen, audio opt-in, silencio y cierre de recursos.
+# Subtest: pruebas/inmersivoCasino.test.mjs
+ok 30 - pruebas/inmersivoCasino.test.mjs
+  ---
+  duration_ms: 58.496087
+  type: 'test'
+  ...
+# Instructor: Fallo simulado
+# OK: 17 solicitudes simuladas; autorización, filtros, expediente, privacidad de evaluaciones y consultas de solo lectura.
+# Subtest: pruebas/instructorBlackjack.test.cjs
+ok 31 - pruebas/instructorBlackjack.test.cjs
+  ---
+  duration_ms: 60.611241
+  type: 'test'
+  ...
+# Instructor: Fallo simulado
+# OK: 16 solicitudes simuladas, 24 consultas; disciplinas, autorización, comparación, privacidad y cartas de showdown.
+# Subtest: pruebas/instructorHoldem.test.cjs
+ok 32 - pruebas/instructorHoldem.test.cjs
+  ---
+  duration_ms: 90.983968
+  type: 'test'
+  ...
+# OK 09.5.1: cierre 9/10 -> 10/10, Medio y Línea, recuperación, reintentos sin duplicados, todos los modos digitales y reporte físico con JSON nativo simulado.
+# OK: 2500 ejercicios; configuración validada, generación progresiva, cuenta regresiva, expiración exacta, récords comparables y privados, práctica libre, cierre anticipado e idempotencia (MySQL simulado).
+# Subtest: pruebas/jsonEntrenamiento.test.cjs
+ok 33 - pruebas/jsonEntrenamiento.test.cjs
+  ---
+  duration_ms: 448.200288
+  type: 'test'
+  ...
+# OK: 3000 mesas, 11735 manos, 40320 cartas, 13004 decisiones de jugadores, 692 divisiones, 953 dobles y 62324 acciones incorrectas rechazadas.
+# Subtest: pruebas/jugadoresVirtuales.test.mjs
+ok 34 - pruebas/jugadoresVirtuales.test.mjs
+  ---
+  duration_ms: 917.639718
+  type: 'test'
+  ...
+# OK: 605 mesas, 2389 manos, agrupación split, navegación, centavos y teclado.
+# Subtest: pruebas/mesaCasinoUI.test.mjs
+ok 35 - pruebas/mesaCasinoUI.test.mjs
+  ---
+  duration_ms: 198.954988
+  type: 'test'
+  ...
+# OK: 3000 mesas, 692 movimientos split, 953 movimientos doble, 57679 pasos sin movimiento especial; cartas y apuestas conservadas.
+# Subtest: pruebas/movimientosCasino.test.mjs
+ok 36 - pruebas/movimientosCasino.test.mjs
+  ---
+  duration_ms: 745.276258
+  type: 'test'
+  ...
+# Perfil de competencias: simulado
+# Subtest: 33 perfiles, 6 grupos, sin resultados no hay cero ficticio
+ok 97 - 33 perfiles, 6 grupos, sin resultados no hay cero ficticio
+  ---
+  duration_ms: 2.112544
+  type: 'test'
+  ...
+# Subtest: última nota y no mejor nota, sin ponderar cantidad de intentos
+ok 98 - última nota y no mejor nota, sin ponderar cantidad de intentos
+  ---
+  duration_ms: 0.78569
+  type: 'test'
+  ...
+# Subtest: nota física 100 no modifica aprobación por tiempo
+ok 99 - nota física 100 no modifica aprobación por tiempo
+  ---
+  duration_ms: 0.345171
+  type: 'test'
+  ...
+# Subtest: abandonos, cancelaciones, pendientes no se califican
+ok 100 - abandonos, cancelaciones, pendientes no se califican
+  ---
+  duration_ms: 0.31795
+  type: 'test'
+  ...
+# Subtest: intento posterior pendiente no elimina resultado confirmado
+ok 101 - intento posterior pendiente no elimina resultado confirmado
+  ---
+  duration_ms: 0.560105
+  type: 'test'
+  ...
+# Subtest: otras versiones y modos desconocidos excluidos
+ok 102 - otras versiones y modos desconocidos excluidos
+  ---
+  duration_ms: 0.285783
+  type: 'test'
+  ...
+# Subtest: datos inválidos no se convierten en cero
+ok 103 - datos inválidos no se convierten en cero
+  ---
+  duration_ms: 1.50994
+  type: 'test'
+  ...
+# Subtest: cero real, vencimiento y niveles
+ok 104 - cero real, vencimiento y niveles
+  ---
+  duration_ms: 0.430241
+  type: 'test'
+  ...
+# Subtest: desempate de identificadores grandes sin pérdida de precisión
+ok 105 - desempate de identificadores grandes sin pérdida de precisión
+  ---
+  duration_ms: 0.436463
+  type: 'test'
+  ...
+# Subtest: consulta restringida a usuario autenticado y sin mutaciones
+ok 106 - consulta restringida a usuario autenticado y sin mutaciones
+  ---
+  duration_ms: 0.950881
+  type: 'test'
+  ...
+# Subtest: administrador, inactivo, usuario inválido y fallo SQL
+ok 107 - administrador, inactivo, usuario inválido y fallo SQL
+  ---
+  duration_ms: 1.542937
+  type: 'test'
+  ...
+# Rendimiento integral: simulado
+# Subtest: sin datos: métricas ausentes, no cero inventado
+ok 108 - sin datos: métricas ausentes, no cero inventado
+  ---
+  duration_ms: 2.326797
+  type: 'test'
+  ...
+# Subtest: fuentes independientes y sin contar marcas dos veces
+ok 109 - fuentes independientes y sin contar marcas dos veces
+  ---
+  duration_ms: 14.205357
+  type: 'test'
+  ...
+# Subtest: precisión ponderada por preguntas, no por sesiones ni errores por posición
+ok 110 - precisión ponderada por preguntas, no por sesiones ni errores por posición
+  ---
+  duration_ms: 0.985552
+  type: 'test'
+  ...
+# Subtest: sesiones activas, abandonos, cancelaciones y pendientes no alteran notas
+ok 111 - sesiones activas, abandonos, cancelaciones y pendientes no alteran notas
+  ---
+  duration_ms: 0.787241
+  type: 'test'
+  ...
+# Subtest: reporte físico libre no se convierte en nota oficial
+ok 112 - reporte físico libre no se convierte en nota oficial
+  ---
+  duration_ms: 0.361081
+  type: 'test'
+  ...
+# Subtest: marcas de práctica separadas por clave y versión y solo elegibles
+ok 113 - marcas de práctica separadas por clave y versión y solo elegibles
+  ---
+  duration_ms: 1.820249
+  type: 'test'
+  ...
+# Subtest: datos antiguos usan perfil congelado y no cambian su aprobación
+ok 114 - datos antiguos usan perfil congelado y no cambian su aprobación
+  ---
+  duration_ms: 0.408763
+  type: 'test'
+  ...
+# Subtest: límite y corrupción visibles
+ok 115 - límite y corrupción visibles
+  ---
+  duration_ms: 23.708076
+  type: 'test'
+  ...
+# Subtest: detalle de evaluación en curso nunca expone preguntas ni respuestas
+ok 116 - detalle de evaluación en curso nunca expone preguntas ni respuestas
+  ---
+  duration_ms: 0.667536
+  type: 'test'
+  ...
+# Subtest: controlador consulta solamente al usuario autenticado y confirma lectura
+ok 117 - controlador consulta solamente al usuario autenticado y confirma lectura
+  ---
+  duration_ms: 1.365236
+  type: 'test'
+  ...
+# Subtest: rol y estado autorizados, periodo restringido
+ok 118 - rol y estado autorizados, periodo restringido
+  ---
+  duration_ms: 0.657454
+  type: 'test'
+  ...
+# Subtest: fallo de una fuente no genera estadísticas parciales silenciosas
+ok 119 - fallo de una fuente no genera estadísticas parciales silenciosas
+  ---
+  duration_ms: 1.499865
+  type: 'test'
+  ...
+# OK: 3005 mesas, 40380 cartas, 1388 manos divididas, 282 revelaciones inmediatas; secuencia izquierda a derecha desde el dealer, dos vueltas, ambas tapadas, primera revelada tras segunda y segunda revelada cuando corresponde y liquidación conservadas.
+# Subtest: pruebas/repartoCasino.test.mjs
+ok 39 - pruebas/repartoCasino.test.mjs
+  ---
+  duration_ms: 649.352441
+  type: 'test'
+  ...
+# OK: 142 tarjetas únicas, 31 valores A/B, 39 pagos, calendario, cola y 9 pruebas del controlador aislado.
+# Subtest: pruebas/repasoEspaciado.test.mjs
+ok 40 - pruebas/repasoEspaciado.test.mjs
+  ---
+  duration_ms: 60.166132
+  type: 'test'
+  ...
+# OK: 104 tarjetas Holdem, 8 categorias, 11 manos visuales, 8 calculos, 12 solicitudes simuladas; bancos aislados y 142 tarjetas Blackjack conservadas.
+# Subtest: pruebas/repasoHoldem.test.mjs
+ok 41 - pruebas/repasoHoldem.test.mjs
+  ---
+  duration_ms: 56.496056
+  type: 'test'
+  ...
+# OK: 2500 registros de 25 entrenadores digitales, métricas, categorías, posiciones y casos vacíos.
+# Subtest: pruebas/resultadosEntrenamiento.test.cjs
+ok 42 - pruebas/resultadosEntrenamiento.test.cjs
+  ---
+  duration_ms: 594.910296
+  type: 'test'
+  ...
+# OK: 1005 mesas; 16574 acciones correctas, 16574 acciones incorrectas rechazadas y 337 empates liquidados en ambos modos.
+# Subtest: pruebas/rondaActiva.test.mjs
+ok 43 - pruebas/rondaActiva.test.mjs
+  ---
+  duration_ms: 300.987332
+  type: 'test'
+  ...
+# OK: estados de salida, guardado, preferencias, estado desconocido y contrato del iframe.
+# Subtest: pruebas/salidaSimuladorBlackjack.test.cjs
+ok 44 - pruebas/salidaSimuladorBlackjack.test.cjs
+  ---
+  duration_ms: 111.24396
+  type: 'test'
+  ...
+# {"mesas":3000,"ases":229,"peeks":1155,"naturales":116,"aceptados":468,"ganadores":135,"perdedores":333,"anticipadas":845,"push":12,"acciones":65607}
+# Subtest: pruebas/seguroCasino.test.mjs
+ok 45 - pruebas/seguroCasino.test.mjs
+  ---
+  duration_ms: 897.505474
+  type: 'test'
+  ...
+# 42 liquidaciones verificadas (21 manos × 2 modalidades), 5 secuencias de dealer, 6 composiciones y pagos, 5 comprobaciones de manos/reglas y 8 casos estructuralmente válidos.
+# Subtest: pruebas/simulacionBlackjack.test.mjs
+ok 46 - pruebas/simulacionBlackjack.test.mjs
+  ---
+  duration_ms: 46.723428
+  type: 'test'
+  ...
+# OK: validación, cálculos, preferencias, récords, idempotencia y aislamiento; 12 transacciones simuladas.
+# Subtest: pruebas/simuladorBlackjack.test.cjs
+ok 47 - pruebas/simuladorBlackjack.test.cjs
+  ---
+  duration_ms: 86.891928
+  type: 'test'
+  ...
+# Entrenamiento: Fallo intencional
+# OK: prácticas físicas, cronómetro persistente, reporte pendiente sin calificación, idempotencia y propiedad.
+# OK: 15 modos avanzados registrados y verificados con MySQL simulado.
+# OK: 85 transacciones confirmadas, 32 revertidas, propiedad, idempotencia, corrección y duración del servidor, cierre y persistencia simulada.
+# Subtest: pruebas/trainingController.test.cjs
+ok 48 - pruebas/trainingController.test.cjs
+  ---
+  duration_ms: 192.323371
+  type: 'test'
+  ...
+# OK: 12 solicitudes HTTP reales a servidor de prueba; 5 modos, JSON, Bearer, respuestas numéricas/acciones/mesa y errores 400/401.
+# Subtest: pruebas/transporteEntrenamiento.test.mjs
+ok 49 - pruebas/transporteEntrenamiento.test.mjs
+  ---
+  duration_ms: 333.32027
+  type: 'test'
+  ...
+# OK: 4 grupos de rutas con no-store y roles conservados (registro simulado), 4 vistas diferidas y 7 recursos WebP válidos.
+# Subtest: pruebas/validacionAcademica.test.cjs
+ok 50 - pruebas/validacionAcademica.test.cjs
+  ---
+  duration_ms: 54.69512
+  type: 'test'
+  ...
+1..131
+# tests 131
+# suites 0
+# pass 131
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 20744.33637

@@ -1,0 +1,7 @@
+DIGVE 15.7 — validación local reportada por el desarrollador, 2026-12-09.
+Postman: 24 aprobadas, 0 fallidas, 0 omitidas, 0 errores; 3.252 s, respuesta promedio 43 ms (captura adjunta).
+Consulta SQL antes y después de recrear contenedores: resultados idénticos.
+Juego ID 7: DIGVE Postman a05bbd93-1ed9-4382-8c7e-812ccc018e7b; descripción Actualizado por DIGVE 15.7; activo 0.
+Usuario ID 2: DIGVE Postman a05bbd93-1ed9-4382-8c7e-812ccc018e7b editado; activo 0.
+Ambos registros sintéticos. No se incluye contraseña ni token.
+Perfil validado: ensayo 4002/3310. El perfil docente 4001/3307 requiere validación en otro entorno libre.

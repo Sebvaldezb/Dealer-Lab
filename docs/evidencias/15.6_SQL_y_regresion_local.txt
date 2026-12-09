@@ -1,0 +1,67 @@
+Extractos del registro aportado por el desarrollador (2026-12-09, perfil ensayo).
+
+Aplicando database.sql
+Aplicando scripts/Academia/DealerLab_08.7.1_blackjack.sql
+Aplicando scripts/Academia/DealerLab_08.7.1.1_metodo_blackjack_3_2.sql
+Aplicando scripts/Academia/DealerLab_08.7.1.2B_blackjack_didactico.sql
+Aplicando scripts/Academia/DealerLab_08.7.1.2C_blackjack_avanzado.sql
+Aplicando scripts/Academia/01_blackjack_profesional.sql
+Aplicando scripts/Academia/DealerLab_08.7.1.3A_introduccion_blackjack.sql
+Aplicando scripts/Academia/02_progreso_academico.sql
+Aplicando scripts/Academia/03_blackjack_revision_pedagogica.sql
+Aplicando scripts/Academia/04_blackjack_especializacion.sql
+Aplicando scripts/Academia/05_repaso_espaciado.sql
+Aplicando scripts/Academia/06_competencias_blackjack.sql
+Aplicando scripts/Academia/07_holdem_fundamentos.sql
+Aplicando scripts/Academia/08_holdem_turnos.sql
+Aplicando scripts/Academia/09_holdem_apuestas.sql
+Aplicando scripts/Academia/10_holdem_botes_laterales.sql
+Aplicando scripts/Academia/11_holdem_incidencias.sql
+Aplicando scripts/entrenamiento/01_entrenamiento.sql
+Aplicando scripts/entrenamiento/02_ampliacion_practica.sql
+Aplicando scripts/entrenamiento/03_entrenamiento_avanzado.sql
+Aplicando scripts/entrenamiento/04_simulador_blackjack.sql
+Aplicando scripts/entrenamiento/05_evaluacion_practica.sql
+Aplicando scripts/entrenamiento/06_evaluacion_fisica.sql
+COLLATION=utf8mb4_unicode_ci
+TABLAS=19
+JUEGOS=6
+VARIANTES=6
+PAGOS=4
+BLACKJACK=34
+HOLDEM=26
+LECCIONES=60
+MOTORES=27
+EJERCICIOS=28
+USUARIOS=0
+TABLA:ejercicios
+TABLA:entrenamiento_sesiones
+TABLA:evaluacion_fisica_intentos
+TABLA:evaluacion_practica_intentos
+TABLA:evaluaciones
+TABLA:evaluaciones_competencias
+TABLA:intentos
+TABLA:juegos
+TABLA:lecciones
+TABLA:opciones
+TABLA:pagos
+TABLA:progreso_lecciones
+TABLA:repaso_tarjetas
+TABLA:sesiones
+TABLA:simulador_bj_preferencias
+TABLA:simulador_bj_records
+TABLA:simulador_bj_rondas
+TABLA:usuarios
+TABLA:variantes
+GRANT USAGE ON *.* TO `dealerlab_app`@`%`
+GRANT SELECT, INSERT, UPDATE ON `dealerlab_db`.* TO `dealerlab_app`@`%`
+DIGVE 15.6: SQL verificado: 23 scripts; 19 tablas.
+
+ℹ tests 158
+ℹ suites 0
+ℹ pass 158
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 8314.8672
