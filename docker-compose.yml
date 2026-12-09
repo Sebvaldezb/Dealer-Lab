@@ -1,0 +1,47 @@
+# DIGVE 15.6 - instalación nueva, independiente del ensayo 15.5.
+name: ${DL_PROJECT:?Ejecuta prepararCompose.cjs primero}
+services:
+  mysql01:
+    image: mysql:8.0
+    container_name: ${DL_MYSQL_CONTAINER:?Falta nombre MySQL}
+    env_file: ./.dealerlab-limpio/mysql.env
+    ports:
+      - '127.0.0.1:${DL_MYSQL_PORT:?Falta puerto MySQL}:3306'
+    volumes:
+      - datos:/var/lib/mysql
+      - type: bind
+        source: ./.dealerlab-limpio/init
+        target: /docker-entrypoint-initdb.d
+        read_only: true
+        bind:
+          create_host_path: false
+    networks: [red01]
+    healthcheck:
+      test: ['CMD-SHELL', 'test -f /var/lib/mysql/.dealerlab-init-15.6-ok && MYSQL_PWD="$$MYSQL_PASSWORD" mysql --protocol=TCP -h127.0.0.1 -u"$$MYSQL_USER" "$$MYSQL_DATABASE" -Nse "SELECT 1 FROM juegos LIMIT 1" >/dev/null']
+      interval: 5s
+      timeout: 5s
+      retries: 60
+      start_period: 60s
+    # Si la primera carga falla, no repetir automáticamente sobre datos parciales.
+    restart: 'no'
+  app:
+    image: ${DL_APP_IMAGE:?Falta imagen}
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: ${DL_APP_CONTAINER:?Falta nombre app}
+    env_file: ./.dealerlab-limpio/app.env
+    ports:
+      - '127.0.0.1:${DL_APP_PORT:?Falta puerto app}:4000'
+    networks: [red01]
+    depends_on:
+      mysql01:
+        condition: service_healthy
+    restart: unless-stopped
+networks:
+  red01:
+    name: ${DL_NETWORK:?Falta nombre red}
+    driver: bridge
+volumes:
+  datos:
+    name: ${DL_VOLUME:?Falta nombre volumen}

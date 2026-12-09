@@ -1,0 +1,24 @@
+# Lista de inclusion: no enviar .env, datos, respaldos ni dependencias locales.
+**
+!Dockerfile
+!.dockerignore
+!package.json
+!package-lock.json
+!index.html
+!vite.config.mjs
+!src/
+!src/**
+!scripts/
+!scripts/crearAdmin.js
+# Excluir credenciales y archivos generados incluso dentro de src.
+**/.env
+**/.env.*
+**/.git
+**/node_modules
+**/*.bak
+**/*.local
+**/*.log
+**/*.pem
+**/*.key
+**/id_rsa
+**/id_ed25519

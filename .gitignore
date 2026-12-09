@@ -1,0 +1,11 @@
+node_modules/
+.env
+dist/
+npm-debug.log*
+.env.*
+!.env.example
+*.local
+coverage/
+
+# DIGVE 15.6 - credenciales y SQL generados localmente
+.dealerlab-limpio/
