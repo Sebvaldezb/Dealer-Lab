@@ -1,0 +1,278 @@
+
+@import "tailwindcss";
+
+/* =============================================
+   DEALERLAB - SISTEMA DE DISEÑO
+   ============================================= */
+
+@theme {
+
+    /* Tipografia */
+
+    --font-sans: "Inter", Arial, sans-serif;
+
+    /* Identidad visual */
+
+    --color-primary: #7839D2;
+    --color-primary-hover: #6528B5;
+    --color-primary-light: #F0E8FC;
+
+    --color-secondary: #18142C;
+    --color-accent: #A78BFA;
+
+    /* Superficies */
+
+    --color-canvas: #F5F3FA;
+    --color-surface: #FFFFFF;
+    --color-line: #E7E3EF;
+
+    /* Texto */
+
+    --color-ink: #18142C;
+    --color-muted: #6B7280;
+
+    /* Estados */
+
+    --color-success: #15803D;
+    --color-success-light: #DCFCE7;
+
+    --color-danger: #B91C1C;
+    --color-danger-light: #FEE2E2;
+
+    --color-warning: #92400E;
+    --color-warning-light: #FEF3C7;
+
+    --color-info: #1D4ED8;
+    --color-info-light: #DBEAFE;
+
+    /* Sombras */
+
+    --shadow-card: 0 2px 8px rgba(24, 20, 44, 0.05);
+    --shadow-panel: 0 12px 32px rgba(24, 20, 44, 0.10);
+
+}
+
+/* =============================================
+   ESTILOS GENERALES
+   ============================================= */
+
+@layer base {
+
+    :root {
+        font-family: var(--font-sans);
+        color: var(--color-ink);
+        background-color: var(--color-canvas);
+        font-synthesis: none;
+        text-rendering: optimizeLegibility;
+        -webkit-font-smoothing: antialiased;
+    }
+
+    body {
+        margin: 0;
+        min-width: 320px;
+        min-height: 100vh;
+    }
+
+    #root {
+        min-height: 100vh;
+    }
+
+    button {
+        cursor: pointer;
+    }
+
+    button:disabled {
+        cursor: not-allowed;
+        opacity: 0.55;
+    }
+
+    :focus-visible {
+        outline: 2px solid var(--color-primary);
+        outline-offset: 3px;
+    }
+
+    ::selection {
+        background-color: var(--color-primary-light);
+        color: var(--color-primary);
+    }
+
+}
+
+/* =============================================
+   COMPONENTES REUTILIZABLES
+   ============================================= */
+
+@layer components {
+
+    /* BOTONES */
+
+    .btn {
+        @apply inline-flex items-center justify-center
+               gap-2 rounded-xl px-5 py-3
+               text-sm font-semibold transition-colors;
+    }
+
+    .btn-primary {
+        @apply bg-primary text-white
+               hover:bg-primary-hover;
+    }
+
+    .btn-secondary {
+        @apply bg-primary-light text-primary
+               hover:bg-purple-100;
+    }
+
+    .btn-outline {
+        @apply border border-line bg-white text-ink
+               hover:bg-canvas;
+    }
+
+    .btn-danger {
+        @apply bg-danger text-white
+               hover:bg-red-800;
+    }
+
+    /* TARJETAS */
+
+    .card {
+        @apply rounded-2xl border border-line
+               bg-surface p-6 shadow-card;
+    }
+
+    .card-interactive {
+        @apply transition-all duration-200
+               hover:border-primary
+               hover:shadow-panel;
+    }
+
+    /* TITULOS */
+
+    .page-title {
+        @apply text-2xl font-bold text-ink
+               md:text-3xl;
+    }
+
+    .page-subtitle {
+        @apply mt-1 text-sm text-muted;
+    }
+
+    .section-title {
+        @apply text-lg font-semibold text-ink;
+    }
+
+    /* FORMULARIOS */
+
+    .form-group {
+        @apply flex flex-col gap-2;
+    }
+
+    .form-label {
+        @apply text-sm font-medium text-ink;
+    }
+
+    .form-input {
+        @apply w-full rounded-xl border border-line
+               bg-white px-4 py-3 text-sm text-ink
+               placeholder:text-gray-400
+               transition-colors
+               focus:border-primary
+               focus:ring-2 focus:ring-primary/20
+               focus:outline-none;
+    }
+
+    .form-error {
+        @apply text-sm text-danger;
+    }
+
+    /* INDICADORES DE ESTADO */
+
+    .badge {
+        @apply inline-flex items-center gap-1.5
+               rounded-full px-3 py-1
+               text-xs font-semibold;
+    }
+
+    .badge-success {
+        @apply bg-success-light text-success;
+    }
+
+    .badge-danger {
+        @apply bg-danger-light text-danger;
+    }
+
+    .badge-warning {
+        @apply bg-warning-light text-warning;
+    }
+
+    .badge-info {
+        @apply bg-info-light text-info;
+    }
+
+    .badge-primary {
+        @apply bg-primary-light text-primary;
+    }
+
+    /* ALERTAS */
+
+    .alert {
+        @apply flex items-start gap-3
+               rounded-xl p-4 text-sm;
+    }
+
+    .alert-success {
+        @apply bg-success-light text-success;
+    }
+
+    .alert-danger {
+        @apply bg-danger-light text-danger;
+    }
+
+    .alert-warning {
+        @apply bg-warning-light text-warning;
+    }
+
+    .alert-info {
+        @apply bg-info-light text-info;
+    }
+
+    /* TABLAS */
+
+    .table-container {
+        @apply overflow-x-auto rounded-xl
+               border border-line bg-white;
+    }
+
+    .data-table {
+        @apply w-full border-collapse text-left text-sm;
+    }
+
+    .data-table th {
+        @apply bg-canvas px-5 py-4
+               font-semibold text-muted;
+    }
+
+    .data-table td {
+        @apply border-t border-line px-5 py-4;
+    }
+
+    .data-table tbody tr {
+        @apply hover:bg-canvas;
+    }
+
+}
+
+/* =============================================
+   ACCESIBILIDAD
+   ============================================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+    }
+
+}

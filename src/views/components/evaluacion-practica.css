@@ -1,0 +1,49 @@
+.dl10-root{max-width:1100px;margin-inline:auto;min-width:0}.dl10-root .dl09-heading{flex-wrap:wrap}.dl10-root .dl09-metrics{grid-template-columns:repeat(3,minmax(0,1fr))}.dl10-question{padding:1rem;min-width:0}.dl10-controls{display:grid;gap:.8rem;width:min(100%,440px);margin:1rem auto}.dl10-controls .dl09-input{width:100%;box-sizing:border-box}.dl10-actions{display:flex;gap:.6rem;flex-wrap:wrap;margin-block:1rem}.dl10-actions button,.dl10-controls button{min-height:44px}.dl10-root .dl09-mode:disabled{opacity:.55;cursor:not-allowed}.dl10-result{text-align:center;padding:2rem 1rem;border:1px solid #9870db70;border-radius:1rem;background:#9870db15;margin:1rem 0}.dl10-result strong{display:block}.dl10-review{display:grid;gap:1rem}.dl10-review article{border:1px solid #9870db50;border-radius:1rem;padding:1rem;min-width:0}.dl10-confirm{margin-top:1rem}.dl10-root .dl09-actions{display:flex;flex-wrap:wrap}.dl10-root .dl09-actions button{flex:1 1 100px}.dl10-root .dl09-action[aria-pressed=true]{outline:2px solid #ad8cf3;outline-offset:2px}.dl10-root .dl09-cards{flex-wrap:wrap;justify-content:center}@media(max-width:600px){.dl10-root .dl09-metrics{grid-template-columns:repeat(3,minmax(0,1fr));gap:.35rem}.dl10-root .dl09-metrics>div{padding:.5rem;min-width:0}.dl10-root .dl09-metrics strong{font-size:1.15rem}.dl10-root .dl09-metrics small{font-size:.7rem}.dl10-actions button{flex:1 1 120px}.dl10-question{padding:.6rem}.dl10-controls .dl09-keypad button{min-height:44px}.dl10-root .dl09-heading{gap:.5rem}}
+.dl10-root .dl09-metrics>div{background:#282039;color:#fff;border-color:#6d568b}.dl10-root .dl09-metrics small{color:#dfd3f2}.dl10-root .dl09-hint{color:#655574}.dl10-root .dl10-result .dl09-number{color:inherit}.dl10-root .dl10-result .dl09-label{color:#7652b8}.dl10-root .dl10-controls .dl09-input{background:#261c3a;color:#fff;border-color:#7d64a1}.dl10-recent{display:grid;gap:8px}.dl10-recent h2{font-size:1.1rem}.dl10-root .dl10-recent .dl09-mode{min-height:70px;padding:12px}.dl10-root .dl10-review .dl09-prompt{min-height:0}.dl10-root .dl10-result p{margin:0}
+/* 10.2: catálogo por disciplina, mesa enfocada y controles táctiles. */
+.dl10-groups{display:flex;flex-wrap:wrap;gap:.6rem;margin:1rem 0}.dl10-groups button{min-height:44px}.dl10-groups button[aria-pressed=true]{background:#7652b8;color:#fff;outline:2px solid #ad8cf3}.dl10-instruccion{text-align:center;font-weight:600;margin: .75rem 0}.dl10-seats{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px;width:100%;min-width:0}.dl10-seats>div{background:#211b2e;border:1px solid #625478;border-radius:8px;padding:6px;display:grid;gap:5px;min-width:0;color:#fff}.dl10-seats>div.activa{outline:2px solid #e5cfff;background:#503578}.dl10-mini-cards{display:flex;flex-wrap:wrap;gap:2px;justify-content:center}.dl10-mini-cards span{background:#fffdf6;color:#151515;border-radius:3px;padding:2px;font-size:.78rem;font-weight:700}.dl10-mini-cards .roja{color:#a42036}.dl10-seats small{overflow-wrap:anywhere}.dl10-root .dl09-double{max-width:100%}.dl10-root .dl09-stack{flex-wrap:nowrap}.dl10-root .dl09-advance-hand{min-width:0;width:100%}.dl10-root .dl09-action{overflow-wrap:anywhere}.dl10-root .dl09-shortcut{margin-right:5px}.dl10-root .dl09-chip-groups{flex-wrap:wrap}.dl10-root .dl09-keypad{width:100%}.dl10-root .dl09-mode-copy{min-width:0}.dl10-root .dl10-controls{min-width:0}.dl10-root .dl09-roulette-scroll{max-width:100%}@media(max-width:600px){.dl10-groups button{flex:1 1 130px}.dl10-seats{grid-template-columns:repeat(4,minmax(0,1fr))}.dl10-mini-cards span{font-size:.72rem}.dl10-seats>div{padding:4px}.dl10-root .dl09-advance-hand>div{max-width:100%;min-width:0}.dl10-root .dl09-cards>img{width:clamp(42px,13vw,75px)}.dl10-root .dl09-stack>img{width:clamp(45px,14vw,80px)}.dl10-root .dl09-actions button{min-height:48px}.dl10-root .dl09-keypad button{min-height:48px}}
+
+/* 10.5.1 — confirmación siempre visible; dialog se ubica en la capa superior. */
+.dl10-root .dl10-start-dialog{position:fixed;inset:0;margin:auto;width:min(460px,calc(100% - 32px));max-width:calc(100% - 32px);max-height:calc(100% - 32px);box-sizing:border-box;overflow:auto;padding:clamp(16px,4vw,28px);border:1px solid #d8c8eb;border-radius:20px;background:#fff;color:#241a36;box-shadow:0 20px 70px #18142c66;text-align:left}
+.dl10-start-dialog::backdrop{background:#18142c99}
+.dl10-start-kicker{font-size:.73rem;letter-spacing:.1em;font-weight:800;color:#7839d2}
+.dl10-start-dialog h2{font-size:clamp(1.25rem,4vw,1.7rem);line-height:1.25;margin:.55rem 0;color:#241a36}
+.dl10-start-dialog p{line-height:1.5;color:#51435f;margin:.65rem 0;font-size:.95rem}
+.dl10-start-dialog .dl10-start-meta{font-weight:700;color:#64419a}
+.dl10-start-dialog .dl10-actions{justify-content:flex-end;margin:1.25rem 0 0}
+.dl10-start-error{display:grid;gap:.6rem;background:#fff1f2;color:#9f1239;padding:.8rem;border:1px solid #fecdd3;border-radius:10px;overflow-wrap:anywhere}
+.dl10-card-cta{font-size:.82rem;font-weight:750;color:#7839d2;flex:none;white-space:nowrap}
+.dl10-root .dl10-eval-card:disabled .dl10-card-cta{color:#625575}
+@media(max-width:600px){.dl10-root .dl10-eval-card{flex-wrap:wrap;gap:8px}.dl10-eval-card .dl09-mode-copy{flex:1 1 100%}.dl10-card-cta{margin-left:auto}.dl10-start-dialog .dl10-actions button{flex:1 1 130px}}
+
+/* 10.5.2 — misma superficie de sesión y controles que el entrenamiento 09.5.
+   Las reglas de evaluación y el catálogo se conservan. */
+.dl10-root .dl10-exam-shell{min-width:0;grid-template-columns:minmax(0,1fr);color:#faf7ff}
+.dl10-exam-shell .dl09-session-head h2{font-size:clamp(1.2rem,2.5vw,1.65rem);line-height:1.2;margin:0;color:#faf7ff}
+.dl10-exam-shell .dl09-hint,.dl10-exam-shell .dl10-instruccion{color:#ddd1ed}
+.dl10-exam-shell .dl09-metrics>div{background:#ffffff08;border-color:#ffffff18}
+.dl10-exam-shell .dl09-progress,.dl10-exam-shell .dl09-progress::-webkit-progress-bar{background:#41344e}
+.dl10-exam-shell .dl09-progress::-webkit-progress-value{background:#a78bfa}
+.dl10-exam-shell .dl09-progress::-moz-progress-bar{background:#a78bfa}
+.dl10-workspace{grid-template-columns:minmax(0,1fr);gap:16px}
+.dl10-question-panel{min-width:0;display:grid;gap:10px;align-content:stretch}
+.dl10-question-panel .dl09-prompt{min-width:0;box-sizing:border-box}
+.dl10-exam-shell .dl10-controls{width:min(100%,440px);max-width:100%;margin:0 auto;align-self:start;box-sizing:border-box;color:#faf7ff;gap:10px}
+.dl10-exam-shell .dl10-controls .dl09-input{background:#161122;border-color:#8e70be}
+.dl10-exam-shell .dl10-controls .dl09-hint{margin:0;text-align:center}
+.dl10-exam-shell .dl10-controls p{margin:0;overflow-wrap:anywhere}
+.dl10-exam-shell .dl10-question{padding:clamp(14px,2.4vw,28px)}
+.dl10-exam-shell .dl09-actions{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,110px),1fr))}
+.dl10-exam-shell .dl09-action[aria-pressed=true]{outline:2px solid #e9dbff;outline-offset:1px}
+@container (min-width: 850px){
+ .dl10-exam-shell .dl10-numeric-layout{grid-template-columns:minmax(0,1.25fr) minmax(240px,340px)}
+ .dl10-exam-shell .dl10-numeric-layout .dl10-controls{width:100%;margin:0;align-self:stretch}
+ .dl10-numeric-layout .dl10-question-panel .dl09-prompt{height:100%;min-height:280px}
+}
+@media(max-width:600px){
+ .dl10-exam-shell .dl09-session-head{align-items:flex-start}
+ .dl10-exam-shell .dl10-controls{padding:12px;width:100%}
+ .dl10-exam-shell .dl10-question{padding:12px 8px;min-height:150px}
+ .dl10-exam-shell .dl09-metrics strong{white-space:normal;overflow-wrap:anywhere}
+ .dl10-exam-shell .dl09-metrics small{overflow-wrap:anywhere}
+}

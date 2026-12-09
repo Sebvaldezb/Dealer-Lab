@@ -1,0 +1,12 @@
+const express=require('express');
+const router=express.Router();
+const {rateLimit}=require('express-rate-limit');
+const {autenticar,autorizar}=require('../middlewares/authMiddleware.js');
+const cuentas=require('../controllers/cuentasControllers.js');
+const limitar=rateLimit({windowMs:15*60*1000,limit:10,standardHeaders:'draft-8',legacyHeaders:false,skipSuccessfulRequests:true,message:{mensaje:'Demasiados intentos. Reintenta en 15 minutos.'}});
+router.post('/mi-password',autenticar,limitar,cuentas.cambiar);
+router.post('/',autenticar,autorizar('administrador'),limitar,cuentas.crear);
+router.put('/:id',autenticar,autorizar('administrador'),limitar,cuentas.editar);
+router.patch('/:id/estado',autenticar,autorizar('administrador'),limitar,cuentas.estado);
+router.patch('/:id/password',autenticar,autorizar('administrador'),limitar,cuentas.restablecer);
+module.exports=router;

@@ -1,0 +1,10 @@
+'use strict';
+const {test}=require('node:test');const assert=require('node:assert/strict');
+const fs=require('node:fs');const path=require('node:path');
+const {assertApp}=require('../scripts/verificarMigracionCompose.cjs');
+const {generateEnv,parseEnv}=require('../scripts/despliegueManual.cjs');
+const root=path.resolve(__dirname,'..');const yaml=fs.readFileSync(path.join(root,'docs','historico','15.5','docker-compose.manual.yml'),'utf8');
+test('15.5: red y volumen manuales externos; puertos aislados',()=>{assert.match(yaml,/red01:\s+external: true\s+name: red01/);assert.match(yaml,/datos:\s+external: true\s+name: dealerlab_compose_data/);assert.match(yaml,/127\.0\.0\.1:3309:3306/);assert.match(yaml,/127\.0\.0\.1:4001:4000/);assert.doesNotMatch(yaml,/dealerlab_mysql_data/)});
+test('15.5: conserva imagen, credenciales y dependencia saludable',()=>{assert.match(yaml,/image: app01:1/);assert.match(yaml,/env_file: \.env\.manual\.mysql/);assert.match(yaml,/env_file: \.env\.manual\.app/);assert.match(yaml,/condition: service_healthy/);assert.match(yaml,/\$\$MYSQL_PASSWORD/);assert.match(yaml,/SELECT 1 FROM juegos/)});
+test('15.5: verifica contenedor manual y rechaza discrepancias',()=>{const e=generateEnv().app.trim().split('\n');const a=parseEnv(e);const c={Name:'/appContainer',Config:{Image:'app01:1',Labels:{'com.dealerlab.despliegue':'manual-15.4'},Env:e},State:{Running:true},NetworkSettings:{Networks:{red01:{}}}};assert.doesNotThrow(()=>assertApp(c,a));for(const mut of [x=>x.Name='/mysql01',x=>x.State.Running=false,x=>delete x.Config.Labels['com.dealerlab.despliegue'],x=>delete x.NetworkSettings.Networks.red01,x=>x.Config.Env=x.Config.Env.map(v=>v.startsWith('JWT_SECRET=')?'JWT_SECRET=otro':v)]){const x=structuredClone(c);mut(x);assert.throws(()=>assertApp(x,a));}});
+test('15.5: respaldo fuera del proyecto y verificador no destructivo',()=>{const s=fs.readFileSync(path.join(root,'scripts/verificarMigracionCompose.cjs'),'utf8');assert.match(s,/DealerLab_Respaldos/);assert.match(s,/--single-transaction/);assert.match(s,/flag:'wx'/);assert.doesNotMatch(s,/docker\(\['(?:rm|stop|prune|run)'/);});

@@ -1,0 +1,12 @@
+'use strict';
+const router=require('express').Router();
+const {autenticar,autorizar}=require('../middlewares/authMiddleware.js');
+const c=require('../controllers/catalogoAdminControllers.js');
+router.use(require('../middlewares/noStoreAcademico.js'),autenticar,autorizar('administrador'));
+router.get('/referencias',c.referencias);
+router.get('/:entidad',c.listar);
+router.get('/:entidad/:id',c.consultar);
+router.post('/:entidad',c.crear);
+router.post('/:entidad/:id/version',c.versionar);
+router.patch('/:entidad/:id/estado',c.estado);
+module.exports=router;

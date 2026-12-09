@@ -1,0 +1,1333 @@
+{
+  "info": {
+    "name": "DealerLab DIGVE 15.7 — Integración real",
+    "description": "Solo instalación limpia local puerto 4001. Ejecutar colección completa, una iteración. Crea una cuenta de prueba y un juego con nombres únicos, ambos quedan inactivos al terminar. No exportar secretos ni respuestas de login. Tokens y datos temporales en pm.variables (alcance de ejecución).",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "01 — Health y preparar datos únicos",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          }
+        ],
+        "auth": {
+          "type": "noauth"
+        },
+        "url": "http://127.0.0.1:4001/api/health"
+      },
+      "event": [
+        {
+          "listen": "prerequest",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "// Ejecutar como colección completa, una sola iteración.",
+              "const email = pm.environment.get(\"admin_correo\");",
+              "const pass = pm.environment.get(\"admin_password\");",
+              "if (!email || !pass) throw new Error(\"Configura admin_correo y admin_password en el entorno local\");",
+              "const uid = pm.variables.replaceIn(\"{{$guid}}\");",
+              "pm.variables.set(\"dl_game_name\", \"DIGVE Postman \" + uid);",
+              "pm.variables.set(\"dl_user_name\", \"DIGVE Postman \" + uid);",
+              "pm.variables.set(\"dl_user_email\", \"digve-\" + uid + \"@dealerlab.example\");",
+              "pm.variables.set(\"dl_user_password\", \"Test-\" + uid + \"-Aa9!\");"
+            ]
+          }
+        },
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "let ok = false;",
+              "pm.test(\"HTTP 200 y contrato JSON\", function () {",
+              "    pm.response.to.have.status(200);",
+              "    const j = pm.response.json();",
+              "    pm.expect(j.estado).to.eql(\"ok\");",
+              "    ok = true;",
+              "});",
+              "if (!ok) { pm.execution.setNextRequest(null); } else {  }"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "02 — Perfil sin token",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          }
+        ],
+        "auth": {
+          "type": "noauth"
+        },
+        "url": "http://127.0.0.1:4001/api/auth/perfil"
+      },
+      "event": [
+        {
+          "listen": "prerequest",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "// Ejecutar como colección completa, una sola iteración."
+            ]
+          }
+        },
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "let ok = false;",
+              "pm.test(\"HTTP 401 y contrato JSON\", function () {",
+              "    pm.response.to.have.status(401);",
+              "    const j = pm.response.json();",
+              "    pm.expect(j.mensaje).to.be.a(\"string\");",
+              "    ok = true;",
+              "});",
+              "if (!ok) { pm.execution.setNextRequest(null); } else {  }"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "03 — Login administrador",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "auth": {
+          "type": "noauth"
+        },
+        "url": "http://127.0.0.1:4001/api/auth/login",
+        "body": {
+          "mode": "raw",
+          "raw": "{{dl_body}}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "prerequest",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "// Ejecutar como colección completa, una sola iteración.",
+              "",
+              "pm.variables.set(\"dl_body\", JSON.stringify({correo:pm.environment.get(\"admin_correo\"),password:pm.environment.get(\"admin_password\")}));"
+            ]
+          }
+        },
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "let ok = false;",
+              "pm.test(\"HTTP 200 y contrato JSON\", function () {",
+              "    pm.response.to.have.status(200);",
+              "    const j = pm.response.json();",
+              "    pm.expect(j.usuario.rol).to.eql(\"administrador\"); pm.expect(j.token).to.be.a(\"string\").and.not.empty;",
+              "    ok = true;",
+              "});",
+              "if (!ok) { pm.execution.setNextRequest(null); } else { pm.variables.set(\"dl_admin_token\",pm.response.json().token); }"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "04 — Perfil administrador",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{dl_admin_token}}"
+          }
+        ],
+        "auth": {
+          "type": "noauth"
+        },
+        "url": "http://127.0.0.1:4001/api/auth/perfil"
+      },
+      "event": [
+        {
+          "listen": "prerequest",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "// Ejecutar como colección completa, una sola iteración.",
+              "",
+              "if (!pm.variables.get(\"dl_admin_token\")) { throw new Error(\"Ejecuta la colección completa desde el inicio\"); }"
+            ]
+          }
+        },
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "let ok = false;",
+              "pm.test(\"HTTP 200 y contrato JSON\", function () {",
+              "    pm.response.to.have.status(200);",
+              "    const j = pm.response.json();",
+              "    pm.expect(j.usuario.rol).to.eql(\"administrador\"); pm.expect(j.usuario).not.to.have.property(\"password_hash\");",
+              "    ok = true;",
+              "});",
+              "if (!ok) { pm.execution.setNextRequest(null); } else {  }"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "05 — Registro no permite rol administrador",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "auth": {
+          "type": "noauth"
+        },
+        "url": "http://127.0.0.1:4001/api/auth/registro",
+        "body": {
+          "mode": "raw",
+          "raw": "{{dl_body}}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "prerequest",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "// Ejecutar como colección completa, una sola iteración.",
+              "",
+              "pm.variables.set(\"dl_body\", JSON.stringify({nombre:pm.variables.get(\"dl_user_name\"),correo:pm.variables.get(\"dl_user_email\"),password:pm.variables.get(\"dl_user_password\"),rol:\"administrador\"}));"
+            ]
+          }
+        },
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "let ok = false;",
+              "pm.test(\"HTTP 400 y contrato JSON\", function () {",
+              "    pm.response.to.have.status(400);",
+              "    const j = pm.response.json();",
+              "    pm.expect(j.mensaje).to.be.a(\"string\");",
+              "    ok = true;",
+              "});",
+              "if (!ok) { pm.execution.setNextRequest(null); } else {  }"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "06 — Crear participante",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "auth": {
+          "type": "noauth"
+        },
+        "url": "http://127.0.0.1:4001/api/auth/registro",
+        "body": {
+          "mode": "raw",
+          "raw": "{{dl_body}}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "prerequest",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "// Ejecutar como colección completa, una sola iteración.",
+              "",
+              "pm.variables.set(\"dl_body\", JSON.stringify({nombre:pm.variables.get(\"dl_user_name\"),correo:pm.variables.get(\"dl_user_email\"),password:pm.variables.get(\"dl_user_password\")}));"
+            ]
+          }
+        },
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "let ok = false;",
+              "pm.test(\"HTTP 201 y contrato JSON\", function () {",
+              "    pm.response.to.have.status(201);",
+              "    const j = pm.response.json();",
+              "    pm.expect(j.usuario.rol).to.eql(\"participante\"); pm.expect(j.usuario.correo).to.eql(pm.variables.get(\"dl_user_email\")); pm.expect(j.usuario.id_usuario).to.be.a(\"number\").above(0);",
+              "    ok = true;",
+              "});",
+              "if (!ok) { pm.execution.setNextRequest(null); } else { pm.variables.set(\"dl_user_id\",String(pm.response.json().usuario.id_usuario)); }"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "07 — Login participante",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "auth": {
+          "type": "noauth"
+        },
+        "url": "http://127.0.0.1:4001/api/auth/login",
+        "body": {
+          "mode": "raw",
+          "raw": "{{dl_body}}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "prerequest",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "// Ejecutar como colección completa, una sola iteración.",
+              "",
+              "pm.variables.set(\"dl_body\", JSON.stringify({correo:pm.variables.get(\"dl_user_email\"),password:pm.variables.get(\"dl_user_password\")}));"
+            ]
+          }
+        },
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "let ok = false;",
+              "pm.test(\"HTTP 200 y contrato JSON\", function () {",
+              "    pm.response.to.have.status(200);",
+              "    const j = pm.response.json();",
+              "    pm.expect(j.usuario.rol).to.eql(\"participante\"); pm.expect(j.token).to.be.a(\"string\").and.not.empty;",
+              "    ok = true;",
+              "});",
+              "if (!ok) { pm.execution.setNextRequest(null); } else { pm.variables.set(\"dl_user_token\",pm.response.json().token); }"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "08 — Participante no puede listar usuarios",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{dl_user_token}}"
+          }
+        ],
+        "auth": {
+          "type": "noauth"
+        },
+        "url": "http://127.0.0.1:4001/api/usuarios/listar"
+      },
+      "event": [
+        {
+          "listen": "prerequest",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "// Ejecutar como colección completa, una sola iteración.",
+              "",
+              "if (!pm.variables.get(\"dl_user_token\")) { throw new Error(\"Ejecuta la colección completa desde el inicio\"); }"
+            ]
+          }
+        },
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "let ok = false;",
+              "pm.test(\"HTTP 403 y contrato JSON\", function () {",
+              "    pm.response.to.have.status(403);",
+              "    const j = pm.response.json();",
+              "    pm.expect(j.mensaje).to.be.a(\"string\");",
+              "    ok = true;",
+              "});",
+              "if (!ok) { pm.execution.setNextRequest(null); } else {  }"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "09 — Participante no puede crear juegos",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{dl_user_token}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "auth": {
+          "type": "noauth"
+        },
+        "url": "http://127.0.0.1:4001/api/juegos/agregar",
+        "body": {
+          "mode": "raw",
+          "raw": "{{dl_body}}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "prerequest",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "// Ejecutar como colección completa, una sola iteración.",
+              "",
+              "pm.variables.set(\"dl_body\", JSON.stringify({nombre:pm.variables.get(\"dl_game_name\"),descripcion:\"Prueba de autorización\"}));",
+              "",
+              "if (!pm.variables.get(\"dl_user_token\")) { throw new Error(\"Ejecuta la colección completa desde el inicio\"); }"
+            ]
+          }
+        },
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "let ok = false;",
+              "pm.test(\"HTTP 403 y contrato JSON\", function () {",
+              "    pm.response.to.have.status(403);",
+              "    const j = pm.response.json();",
+              "    pm.expect(j.mensaje).to.be.a(\"string\");",
+              "    ok = true;",
+              "});",
+              "if (!ok) { pm.execution.setNextRequest(null); } else {  }"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "10 — Validar juego sin nombre",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{dl_admin_token}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "auth": {
+          "type": "noauth"
+        },
+        "url": "http://127.0.0.1:4001/api/juegos/agregar",
+        "body": {
+          "mode": "raw",
+          "raw": "{{dl_body}}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "prerequest",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "// Ejecutar como colección completa, una sola iteración.",
+              "",
+              "pm.variables.set(\"dl_body\", JSON.stringify({nombre:\"\"}));",
+              "",
+              "if (!pm.variables.get(\"dl_admin_token\")) { throw new Error(\"Ejecuta la colección completa desde el inicio\"); }"
+            ]
+          }
+        },
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "let ok = false;",
+              "pm.test(\"HTTP 400 y contrato JSON\", function () {",
+              "    pm.response.to.have.status(400);",
+              "    const j = pm.response.json();",
+              "    pm.expect(j.mensaje).to.be.a(\"string\");",
+              "    ok = true;",
+              "});",
+              "if (!ok) { pm.execution.setNextRequest(null); } else {  }"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "11 — CREATE juego",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{dl_admin_token}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "auth": {
+          "type": "noauth"
+        },
+        "url": "http://127.0.0.1:4001/api/juegos/agregar",
+        "body": {
+          "mode": "raw",
+          "raw": "{{dl_body}}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "prerequest",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "// Ejecutar como colección completa, una sola iteración.",
+              "",
+              "pm.variables.set(\"dl_body\", JSON.stringify({nombre:pm.variables.get(\"dl_game_name\"),descripcion:\"Creado por DIGVE 15.7\",reglas:\"Solo prueba académica\"}));",
+              "",
+              "if (!pm.variables.get(\"dl_admin_token\")) { throw new Error(\"Ejecuta la colección completa desde el inicio\"); }"
+            ]
+          }
+        },
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "let ok = false;",
+              "pm.test(\"HTTP 201 y contrato JSON\", function () {",
+              "    pm.response.to.have.status(201);",
+              "    const j = pm.response.json();",
+              "    pm.expect(j.nombre).to.eql(pm.variables.get(\"dl_game_name\")); pm.expect(j.id_juego).to.be.a(\"number\").above(0);",
+              "    ok = true;",
+              "});",
+              "if (!ok) { pm.execution.setNextRequest(null); } else { pm.variables.set(\"dl_game_id\",String(pm.response.json().id_juego)); }"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "12 — READ juego",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{dl_user_token}}"
+          }
+        ],
+        "auth": {
+          "type": "noauth"
+        },
+        "url": "http://127.0.0.1:4001/api/juegos/{{dl_game_id}}"
+      },
+      "event": [
+        {
+          "listen": "prerequest",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "if (!/^[1-9]\\d*$/.test(String(pm.variables.get(\"dl_game_id\")||\"\"))) throw new Error(\"ID de prueba no disponible\");",
+              "// Ejecutar como colección completa, una sola iteración.",
+              "",
+              "if (!pm.variables.get(\"dl_user_token\")) { throw new Error(\"Ejecuta la colección completa desde el inicio\"); }"
+            ]
+          }
+        },
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "let ok = false;",
+              "pm.test(\"HTTP 200 y contrato JSON\", function () {",
+              "    pm.response.to.have.status(200);",
+              "    const j = pm.response.json();",
+              "    pm.expect(j.nombre).to.eql(pm.variables.get(\"dl_game_name\")); pm.expect(j.descripcion).to.eql(\"Creado por DIGVE 15.7\");",
+              "    ok = true;",
+              "});",
+              "if (!ok) { pm.execution.setNextRequest(null); } else {  }"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "13 — Rechazar juego duplicado",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{dl_admin_token}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "auth": {
+          "type": "noauth"
+        },
+        "url": "http://127.0.0.1:4001/api/juegos/agregar",
+        "body": {
+          "mode": "raw",
+          "raw": "{{dl_body}}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "prerequest",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "// Ejecutar como colección completa, una sola iteración.",
+              "",
+              "pm.variables.set(\"dl_body\", JSON.stringify({nombre:pm.variables.get(\"dl_game_name\")}));",
+              "",
+              "if (!pm.variables.get(\"dl_admin_token\")) { throw new Error(\"Ejecuta la colección completa desde el inicio\"); }"
+            ]
+          }
+        },
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "let ok = false;",
+              "pm.test(\"HTTP 409 y contrato JSON\", function () {",
+              "    pm.response.to.have.status(409);",
+              "    const j = pm.response.json();",
+              "    pm.expect(j.mensaje).to.be.a(\"string\");",
+              "    ok = true;",
+              "});",
+              "if (!ok) { pm.execution.setNextRequest(null); } else {  }"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "14 — UPDATE juego",
+      "request": {
+        "method": "PUT",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{dl_admin_token}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "auth": {
+          "type": "noauth"
+        },
+        "url": "http://127.0.0.1:4001/api/juegos/editar/{{dl_game_id}}",
+        "body": {
+          "mode": "raw",
+          "raw": "{{dl_body}}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "prerequest",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "if (!/^[1-9]\\d*$/.test(String(pm.variables.get(\"dl_game_id\")||\"\"))) throw new Error(\"ID de prueba no disponible\");",
+              "// Ejecutar como colección completa, una sola iteración.",
+              "",
+              "pm.variables.set(\"dl_body\", JSON.stringify({nombre:pm.variables.get(\"dl_game_name\"),descripcion:\"Actualizado por DIGVE 15.7\",reglas:\"Solo prueba académica\"}));",
+              "",
+              "if (!pm.variables.get(\"dl_admin_token\")) { throw new Error(\"Ejecuta la colección completa desde el inicio\"); }"
+            ]
+          }
+        },
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "let ok = false;",
+              "pm.test(\"HTTP 200 y contrato JSON\", function () {",
+              "    pm.response.to.have.status(200);",
+              "    const j = pm.response.json();",
+              "    pm.expect(j.descripcion).to.eql(\"Actualizado por DIGVE 15.7\");",
+              "    ok = true;",
+              "});",
+              "if (!ok) { pm.execution.setNextRequest(null); } else {  }"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "15 — READ verificar actualización",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{dl_admin_token}}"
+          }
+        ],
+        "auth": {
+          "type": "noauth"
+        },
+        "url": "http://127.0.0.1:4001/api/juegos/{{dl_game_id}}"
+      },
+      "event": [
+        {
+          "listen": "prerequest",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "if (!/^[1-9]\\d*$/.test(String(pm.variables.get(\"dl_game_id\")||\"\"))) throw new Error(\"ID de prueba no disponible\");",
+              "// Ejecutar como colección completa, una sola iteración.",
+              "",
+              "if (!pm.variables.get(\"dl_admin_token\")) { throw new Error(\"Ejecuta la colección completa desde el inicio\"); }"
+            ]
+          }
+        },
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "let ok = false;",
+              "pm.test(\"HTTP 200 y contrato JSON\", function () {",
+              "    pm.response.to.have.status(200);",
+              "    const j = pm.response.json();",
+              "    pm.expect(j.nombre).to.eql(pm.variables.get(\"dl_game_name\")); pm.expect(j.descripcion).to.eql(\"Actualizado por DIGVE 15.7\");",
+              "    ok = true;",
+              "});",
+              "if (!ok) { pm.execution.setNextRequest(null); } else {  }"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "16 — DELETE lógico del juego",
+      "request": {
+        "method": "DELETE",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{dl_admin_token}}"
+          }
+        ],
+        "auth": {
+          "type": "noauth"
+        },
+        "url": "http://127.0.0.1:4001/api/juegos/eliminar/{{dl_game_id}}"
+      },
+      "event": [
+        {
+          "listen": "prerequest",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "if (!/^[1-9]\\d*$/.test(String(pm.variables.get(\"dl_game_id\")||\"\"))) throw new Error(\"ID de prueba no disponible\");",
+              "// Ejecutar como colección completa, una sola iteración.",
+              "if (!pm.variables.get(\"dl_game_id\")) throw new Error(\"Falta ID del juego creado en esta ejecución\");",
+              "if (!pm.variables.get(\"dl_admin_token\")) { throw new Error(\"Ejecuta la colección completa desde el inicio\"); }"
+            ]
+          }
+        },
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "let ok = false;",
+              "pm.test(\"HTTP 200 y contrato JSON\", function () {",
+              "    pm.response.to.have.status(200);",
+              "    const j = pm.response.json();",
+              "    pm.expect(Number(j.activo)).to.eql(0);",
+              "    ok = true;",
+              "});",
+              "if (!ok) { pm.execution.setNextRequest(null); } else {  }"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "17 — Juego inactivo no está disponible",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{dl_user_token}}"
+          }
+        ],
+        "auth": {
+          "type": "noauth"
+        },
+        "url": "http://127.0.0.1:4001/api/juegos/{{dl_game_id}}"
+      },
+      "event": [
+        {
+          "listen": "prerequest",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "if (!/^[1-9]\\d*$/.test(String(pm.variables.get(\"dl_game_id\")||\"\"))) throw new Error(\"ID de prueba no disponible\");",
+              "// Ejecutar como colección completa, una sola iteración.",
+              "",
+              "if (!pm.variables.get(\"dl_user_token\")) { throw new Error(\"Ejecuta la colección completa desde el inicio\"); }"
+            ]
+          }
+        },
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "let ok = false;",
+              "pm.test(\"HTTP 404 y contrato JSON\", function () {",
+              "    pm.response.to.have.status(404);",
+              "    const j = pm.response.json();",
+              "    pm.expect(j.mensaje).to.be.a(\"string\");",
+              "    ok = true;",
+              "});",
+              "if (!ok) { pm.execution.setNextRequest(null); } else {  }"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "18 — Baja lógica conserva fila",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{dl_admin_token}}"
+          }
+        ],
+        "auth": {
+          "type": "noauth"
+        },
+        "url": "http://127.0.0.1:4001/api/catalogo-admin/juegos/{{dl_game_id}}"
+      },
+      "event": [
+        {
+          "listen": "prerequest",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "if (!/^[1-9]\\d*$/.test(String(pm.variables.get(\"dl_game_id\")||\"\"))) throw new Error(\"ID de prueba no disponible\");",
+              "// Ejecutar como colección completa, una sola iteración.",
+              "",
+              "if (!pm.variables.get(\"dl_admin_token\")) { throw new Error(\"Ejecuta la colección completa desde el inicio\"); }"
+            ]
+          }
+        },
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "let ok = false;",
+              "pm.test(\"HTTP 200 y contrato JSON\", function () {",
+              "    pm.response.to.have.status(200);",
+              "    const j = pm.response.json();",
+              "    pm.expect(j.nombre).to.eql(pm.variables.get(\"dl_game_name\")); pm.expect(Number(j.activo)).to.eql(0); pm.expect(j.descripcion).to.eql(\"Actualizado por DIGVE 15.7\");",
+              "    ok = true;",
+              "});",
+              "if (!ok) { pm.execution.setNextRequest(null); } else {  }"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "19 — READ participante",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{dl_admin_token}}"
+          }
+        ],
+        "auth": {
+          "type": "noauth"
+        },
+        "url": "http://127.0.0.1:4001/api/usuarios/{{dl_user_id}}"
+      },
+      "event": [
+        {
+          "listen": "prerequest",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "if (!/^[1-9]\\d*$/.test(String(pm.variables.get(\"dl_user_id\")||\"\"))) throw new Error(\"ID de prueba no disponible\");",
+              "// Ejecutar como colección completa, una sola iteración.",
+              "",
+              "if (!pm.variables.get(\"dl_admin_token\")) { throw new Error(\"Ejecuta la colección completa desde el inicio\"); }"
+            ]
+          }
+        },
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "let ok = false;",
+              "pm.test(\"HTTP 200 y contrato JSON\", function () {",
+              "    pm.response.to.have.status(200);",
+              "    const j = pm.response.json();",
+              "    pm.expect(j.correo).to.eql(pm.variables.get(\"dl_user_email\")); pm.expect(j).not.to.have.property(\"password_hash\");",
+              "    ok = true;",
+              "});",
+              "if (!ok) { pm.execution.setNextRequest(null); } else {  }"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "20 — UPDATE cuenta participante",
+      "request": {
+        "method": "PUT",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{dl_admin_token}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "auth": {
+          "type": "noauth"
+        },
+        "url": "http://127.0.0.1:4001/api/cuentas/{{dl_user_id}}",
+        "body": {
+          "mode": "raw",
+          "raw": "{{dl_body}}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "prerequest",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "if (!/^[1-9]\\d*$/.test(String(pm.variables.get(\"dl_user_id\")||\"\"))) throw new Error(\"ID de prueba no disponible\");",
+              "// Ejecutar como colección completa, una sola iteración.",
+              "",
+              "pm.variables.set(\"dl_body\", JSON.stringify({nombre:pm.variables.get(\"dl_user_name\")+\" editado\",correo:pm.variables.get(\"dl_user_email\"),password_actual:pm.environment.get(\"admin_password\")}));",
+              "",
+              "if (!pm.variables.get(\"dl_admin_token\")) { throw new Error(\"Ejecuta la colección completa desde el inicio\"); }"
+            ]
+          }
+        },
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "let ok = false;",
+              "pm.test(\"HTTP 200 y contrato JSON\", function () {",
+              "    pm.response.to.have.status(200);",
+              "    const j = pm.response.json();",
+              "    pm.expect(j.mensaje).to.be.a(\"string\");",
+              "    ok = true;",
+              "});",
+              "if (!ok) { pm.execution.setNextRequest(null); } else {  }"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "21 — READ verificar cuenta editada",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{dl_admin_token}}"
+          }
+        ],
+        "auth": {
+          "type": "noauth"
+        },
+        "url": "http://127.0.0.1:4001/api/usuarios/{{dl_user_id}}"
+      },
+      "event": [
+        {
+          "listen": "prerequest",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "if (!/^[1-9]\\d*$/.test(String(pm.variables.get(\"dl_user_id\")||\"\"))) throw new Error(\"ID de prueba no disponible\");",
+              "// Ejecutar como colección completa, una sola iteración.",
+              "",
+              "if (!pm.variables.get(\"dl_admin_token\")) { throw new Error(\"Ejecuta la colección completa desde el inicio\"); }"
+            ]
+          }
+        },
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "let ok = false;",
+              "pm.test(\"HTTP 200 y contrato JSON\", function () {",
+              "    pm.response.to.have.status(200);",
+              "    const j = pm.response.json();",
+              "    pm.expect(j.nombre).to.eql(pm.variables.get(\"dl_user_name\")+\" editado\");",
+              "    ok = true;",
+              "});",
+              "if (!ok) { pm.execution.setNextRequest(null); } else {  }"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "22 — DELETE lógico de participante",
+      "request": {
+        "method": "PATCH",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{dl_admin_token}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "auth": {
+          "type": "noauth"
+        },
+        "url": "http://127.0.0.1:4001/api/cuentas/{{dl_user_id}}/estado",
+        "body": {
+          "mode": "raw",
+          "raw": "{{dl_body}}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "prerequest",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "if (!/^[1-9]\\d*$/.test(String(pm.variables.get(\"dl_user_id\")||\"\"))) throw new Error(\"ID de prueba no disponible\");",
+              "// Ejecutar como colección completa, una sola iteración.",
+              "if (!pm.variables.get(\"dl_user_id\")) throw new Error(\"Falta ID del participante creado en esta ejecución\");",
+              "pm.variables.set(\"dl_body\", JSON.stringify({activo:false,password_actual:pm.environment.get(\"admin_password\")}));",
+              "",
+              "if (!pm.variables.get(\"dl_admin_token\")) { throw new Error(\"Ejecuta la colección completa desde el inicio\"); }"
+            ]
+          }
+        },
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "let ok = false;",
+              "pm.test(\"HTTP 200 y contrato JSON\", function () {",
+              "    pm.response.to.have.status(200);",
+              "    const j = pm.response.json();",
+              "    pm.expect(j.mensaje).to.be.a(\"string\");",
+              "    ok = true;",
+              "});",
+              "if (!ok) { pm.execution.setNextRequest(null); } else {  }"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "23 — JWT revocado tras baja",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{dl_user_token}}"
+          }
+        ],
+        "auth": {
+          "type": "noauth"
+        },
+        "url": "http://127.0.0.1:4001/api/auth/perfil"
+      },
+      "event": [
+        {
+          "listen": "prerequest",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "// Ejecutar como colección completa, una sola iteración.",
+              "",
+              "if (!pm.variables.get(\"dl_user_token\")) { throw new Error(\"Ejecuta la colección completa desde el inicio\"); }"
+            ]
+          }
+        },
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "let ok = false;",
+              "pm.test(\"HTTP 401 y contrato JSON\", function () {",
+              "    pm.response.to.have.status(401);",
+              "    const j = pm.response.json();",
+              "    pm.expect(j.mensaje).to.be.a(\"string\");",
+              "    ok = true;",
+              "});",
+              "if (!ok) { pm.execution.setNextRequest(null); } else {  }"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "24 — Cuenta inactiva conserva fila",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{dl_admin_token}}"
+          }
+        ],
+        "auth": {
+          "type": "noauth"
+        },
+        "url": "http://127.0.0.1:4001/api/usuarios/{{dl_user_id}}"
+      },
+      "event": [
+        {
+          "listen": "prerequest",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "if (!/^[1-9]\\d*$/.test(String(pm.variables.get(\"dl_user_id\")||\"\"))) throw new Error(\"ID de prueba no disponible\");",
+              "// Ejecutar como colección completa, una sola iteración.",
+              "",
+              "if (!pm.variables.get(\"dl_admin_token\")) { throw new Error(\"Ejecuta la colección completa desde el inicio\"); }"
+            ]
+          }
+        },
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "let ok = false;",
+              "pm.test(\"HTTP 200 y contrato JSON\", function () {",
+              "    pm.response.to.have.status(200);",
+              "    const j = pm.response.json();",
+              "    pm.expect(j.correo).to.eql(pm.variables.get(\"dl_user_email\")); pm.expect(Number(j.activo)).to.eql(0); pm.expect(j.nombre).to.eql(pm.variables.get(\"dl_user_name\")+\" editado\");",
+              "    ok = true;",
+              "});",
+              "if (!ok) { pm.execution.setNextRequest(null); } else { console.log(\"Identificadores de prueba (sin credenciales): juego=\"+pm.variables.get(\"dl_game_id\")+\", usuario=\"+pm.variables.get(\"dl_user_id\")); }"
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

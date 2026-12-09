@@ -1,0 +1,25 @@
+const test = require('node:test');
+const assert = require('node:assert/strict');
+const fs = require('node:fs');
+const vm = require('node:vm');
+const path = require('node:path');
+const validar = require('../src/middlewares/registroPublicoMiddleware.js');
+const helper = import('../src/views/services/sesion.mjs');
+const storage = () => {const m = new Map();return {getItem:k=>m.get(k),setItem:(k,v)=>m.set(k,v),removeItem:k=>m.delete(k)}};
+const perfil = { usuario: { id_usuario: 4, rol: 'participante', nombre: 'Prueba' } };
+test('token persiste en la pestaña y se elimina al cerrar sesión', async () => { const {leerToken,escribirToken}=await helper;const s=storage();assert.equal(leerToken(s),null);escribirToken(s,'jwt-prueba');assert.equal(leerToken(s),'jwt-prueba');escribirToken(s,null);assert.equal(leerToken(s),null); });
+test('almacenamiento bloqueado no impide usar la aplicación', async () => {const {leerToken,escribirToken}=await helper;const s={getItem(){throw Error()},setItem(){throw Error()},removeItem(){throw Error()}};assert.equal(leerToken(s),null);assert.doesNotThrow(()=>escribirToken(s,'token'));assert.doesNotThrow(()=>escribirToken(s,null));});
+test('restauración consulta el servidor y recupera el perfil real', async () => {const {restaurarToken}=await helper;assert.deepEqual(await restaurarToken('jwt',async t=>{assert.equal(t,'jwt');return perfil}),{estado:'autenticado',sesion:{token:'jwt',usuario:perfil.usuario}})});
+test('token ausente no consulta el servidor',async()=>{const {restaurarToken}=await helper;assert.deepEqual(await restaurarToken(null,()=>assert.fail()),{estado:'sin-sesion'})});
+test('token vencido o revocado no restaura la sesión',async()=>{const {restaurarToken}=await helper;for(const status of [401,403])assert.equal((await restaurarToken('jwt',async()=>{throw Object.assign(Error(),{status})})).estado,'invalida')});
+test('fallo temporal de conexión permite reintentar sin perder el token',async()=>{const {restaurarToken}=await helper;assert.equal((await restaurarToken('jwt',async()=>{throw Error('offline')})).estado,'error');assert.equal((await restaurarToken('jwt',async()=>perfil)).estado,'autenticado')});
+test('perfil inválido no autoriza el acceso',async()=>{const {restaurarToken}=await helper;assert.equal((await restaurarToken('jwt',async()=>({usuario:{id_usuario:4,rol:'otro'}}))).estado,'error')});
+function filtro(body){let status,passed=false;validar({body},{status(s){status=s;return this},json(){}},()=>{passed=true});return {status,passed}}
+test('registro público rechaza campos de rol, estado y versión',()=>{for(const extra of [{rol:'administrador'},{activo:1},{version_token:9},{password_hash:'x'}])assert.deepEqual(filtro({nombre:'Prueba',correo:'prueba@example.org',password:'ejemplo123456',...extra}),{status:400,passed:false});assert.equal(filtro([]).status,400);assert.equal(filtro(null).status,400)});
+test('registro público admite únicamente el formulario esperado',()=>assert.equal(filtro({nombre:'Prueba',correo:'prueba@example.org',password:'ejemplo123456'}).passed,true));
+const root=path.join(__dirname,'..');
+function controller(){const module={exports:{}};vm.runInNewContext(fs.readFileSync(root+'/src/controllers/userControllers.js','utf8'),{module,require:n=>{assert.equal(n,'bcrypt');return {hash:async(p,c)=>{assert.equal(c,12);return 'hash-simulado'}}},Buffer,console});return module.exports}
+async function alta(body,error){const c=controller();let status,result,sql,args;await c.guardar({body,getConnection(cb){cb(null,{query(q,a,done){sql=q;args=a;done(error||null,{insertId:10})}})}},{status(s){status=s;return this},json(r){result=r}});return {status,result,sql,args}}
+test('alta reutiliza bcrypt y fija rol participante en SQL',async()=>{const r=await alta({nombre:' Prueba ',correo:' PRUEBA@example.org ',password:'ejemplo123456',rol:'administrador'});assert.equal(r.status,201);assert.match(r.sql,/'participante', TRUE/);assert.deepEqual(Array.from(r.args),['Prueba','prueba@example.org','hash-simulado']);assert.equal(r.result.usuario.rol,'participante');assert.equal(r.result.usuario.password_hash,undefined)});
+test('contraseña inválida y correo duplicado se rechazan',async()=>{const b={nombre:'Prueba',correo:'prueba@example.org',password:'ejemplo123456'};assert.equal((await alta({...b,password:'corta'})).status,400);assert.equal((await alta(b,{code:'ER_DUP_ENTRY'})).status,409)});
+test('rutas mantienen autorización administrativa y limitador separado de registro',()=>{const auth=fs.readFileSync(root+'/src/routes/authRoutes.js','utf8');assert.match(auth,/router.post\('\/registro', limitarRegistro, validarRegistroPublico, userControllers.guardar\)/);const user=fs.readFileSync(root+'/src/routes/userRoutes.js','utf8');assert.match(user,/'\/agregar',\s*autenticar,\s*autorizar\('administrador'\)/);const limiter=fs.readFileSync(root+'/src/middlewares/rateLimitMiddleware.js','utf8');assert.match(limiter,/const limitarRegistro = rateLimit\(/);const api=fs.readFileSync(root+'/src/views/services/api.js','utf8');assert.doesNotMatch(api,/export\s*\{\s*solicitar\s*\}/);});

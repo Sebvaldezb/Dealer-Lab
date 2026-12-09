@@ -1,0 +1,807 @@
+[
+  {
+    "id": "he-fundamentos-01",
+    "categoria": "fundamentos",
+    "pregunta": "¿Cuántas cartas privadas recibe cada jugador?",
+    "respuesta": "Dos.",
+    "explicacion": "Se reparten boca abajo; las comunitarias son compartidas."
+  },
+  {
+    "id": "he-fundamentos-02",
+    "categoria": "fundamentos",
+    "pregunta": "¿Cuántas comunitarias puede haber al final?",
+    "respuesta": "Cinco.",
+    "explicacion": "Tres en flop, una en turn y una en river."
+  },
+  {
+    "id": "he-fundamentos-03",
+    "categoria": "fundamentos",
+    "pregunta": "¿Cuántas cartas forman la mano final?",
+    "respuesta": "Exactamente cinco.",
+    "explicacion": "Se eligen las mejores cinco de las siete disponibles."
+  },
+  {
+    "id": "he-fundamentos-04",
+    "categoria": "fundamentos",
+    "pregunta": "¿Es obligatorio utilizar una carta privada?",
+    "respuesta": "No.",
+    "explicacion": "Se pueden utilizar cero, una o dos cartas privadas."
+  },
+  {
+    "id": "he-fundamentos-05",
+    "categoria": "fundamentos",
+    "pregunta": "¿Cuántas cartas tiene la baraja estándar?",
+    "respuesta": "52.",
+    "explicacion": "Sin comodines; 13 rangos por cada uno de los cuatro palos."
+  },
+  {
+    "id": "he-fundamentos-06",
+    "categoria": "fundamentos",
+    "pregunta": "¿Qué significa showdown?",
+    "respuesta": "Comparación final de manos elegibles.",
+    "explicacion": "Se determina quién recibe cada bote."
+  },
+  {
+    "id": "he-fundamentos-07",
+    "categoria": "fundamentos",
+    "pregunta": "¿Tiene algún palo prioridad en el showdown?",
+    "respuesta": "No.",
+    "explicacion": "Los palos no desempatan manos de igual valor."
+  },
+  {
+    "id": "he-fundamentos-08",
+    "categoria": "fundamentos",
+    "pregunta": "¿Qué ocurre si todos menos un jugador se retiran?",
+    "respuesta": "El único jugador restante gana el bote disputado.",
+    "explicacion": "Se devuelve primero cualquier excedente no igualado; no es necesario completar el board."
+  },
+  {
+    "id": "he-real",
+    "categoria": "manos",
+    "pregunta": "¿Qué combinación forman estas cinco cartas?",
+    "respuesta": "Escalera real",
+    "explicacion": "Es la escalera de color más alta.",
+    "cartas": [
+      "10♠",
+      "J♠",
+      "Q♠",
+      "K♠",
+      "A♠"
+    ]
+  },
+  {
+    "id": "he-escalera-color",
+    "categoria": "manos",
+    "pregunta": "¿Qué combinación forman estas cinco cartas?",
+    "respuesta": "Escalera de color",
+    "explicacion": "Cinco rangos consecutivos del mismo palo.",
+    "cartas": [
+      "5♥",
+      "6♥",
+      "7♥",
+      "8♥",
+      "9♥"
+    ]
+  },
+  {
+    "id": "he-poker",
+    "categoria": "manos",
+    "pregunta": "¿Qué combinación forman estas cinco cartas?",
+    "respuesta": "Póker",
+    "explicacion": "Cuatro cartas del mismo rango.",
+    "cartas": [
+      "K♠",
+      "K♥",
+      "K♦",
+      "K♣",
+      "A♠"
+    ]
+  },
+  {
+    "id": "he-full",
+    "categoria": "manos",
+    "pregunta": "¿Qué combinación forman estas cinco cartas?",
+    "respuesta": "Full house",
+    "explicacion": "Una tercia y un par.",
+    "cartas": [
+      "Q♠",
+      "Q♥",
+      "Q♦",
+      "8♣",
+      "8♥"
+    ]
+  },
+  {
+    "id": "he-color",
+    "categoria": "manos",
+    "pregunta": "¿Qué combinación forman estas cinco cartas?",
+    "respuesta": "Color",
+    "explicacion": "Cinco del mismo palo sin formar escalera de color.",
+    "cartas": [
+      "A♣",
+      "J♣",
+      "8♣",
+      "5♣",
+      "2♣"
+    ]
+  },
+  {
+    "id": "he-escalera",
+    "categoria": "manos",
+    "pregunta": "¿Qué combinación forman estas cinco cartas?",
+    "respuesta": "Escalera",
+    "explicacion": "Cinco rangos consecutivos.",
+    "cartas": [
+      "5♠",
+      "6♦",
+      "7♥",
+      "8♣",
+      "9♠"
+    ]
+  },
+  {
+    "id": "he-tercia",
+    "categoria": "manos",
+    "pregunta": "¿Qué combinación forman estas cinco cartas?",
+    "respuesta": "Tercia",
+    "explicacion": "Tres cartas de un rango.",
+    "cartas": [
+      "7♠",
+      "7♥",
+      "7♦",
+      "K♣",
+      "3♥"
+    ]
+  },
+  {
+    "id": "he-doble-par",
+    "categoria": "manos",
+    "pregunta": "¿Qué combinación forman estas cinco cartas?",
+    "respuesta": "Doble par",
+    "explicacion": "Dos pares de rangos distintos.",
+    "cartas": [
+      "J♠",
+      "J♥",
+      "6♣",
+      "6♦",
+      "A♠"
+    ]
+  },
+  {
+    "id": "he-par",
+    "categoria": "manos",
+    "pregunta": "¿Qué combinación forman estas cinco cartas?",
+    "respuesta": "Par",
+    "explicacion": "Dos cartas del mismo rango.",
+    "cartas": [
+      "A♠",
+      "A♥",
+      "9♦",
+      "5♣",
+      "3♥"
+    ]
+  },
+  {
+    "id": "he-alta",
+    "categoria": "manos",
+    "pregunta": "¿Qué combinación forman estas cinco cartas?",
+    "respuesta": "Carta alta",
+    "explicacion": "No existe otra combinación.",
+    "cartas": [
+      "A♠",
+      "J♥",
+      "8♣",
+      "4♦",
+      "2♠"
+    ]
+  },
+  {
+    "id": "he-rueda",
+    "categoria": "manos",
+    "pregunta": "¿Qué combinación forman estas cinco cartas?",
+    "respuesta": "Escalera al cinco",
+    "explicacion": "El As actúa como rango bajo en A-2-3-4-5.",
+    "cartas": [
+      "A♠",
+      "2♦",
+      "3♣",
+      "4♥",
+      "5♠"
+    ]
+  },
+  {
+    "id": "he-manos-01",
+    "categoria": "manos",
+    "pregunta": "¿Qué es superior: color o escalera?",
+    "respuesta": "Color.",
+    "explicacion": "El color supera a la escalera."
+  },
+  {
+    "id": "he-manos-02",
+    "categoria": "manos",
+    "pregunta": "¿Qué es superior: full house o color?",
+    "respuesta": "Full house.",
+    "explicacion": "La tercia más par supera al color."
+  },
+  {
+    "id": "he-manos-03",
+    "categoria": "manos",
+    "pregunta": "¿Q-K-A-2-3 forma escalera?",
+    "respuesta": "No.",
+    "explicacion": "El As puede cerrar A-2-3-4-5 o 10-J-Q-K-A, no conectar ambos extremos."
+  },
+  {
+    "id": "he-manos-04",
+    "categoria": "manos",
+    "pregunta": "¿Qué es superior: doble par o tercia?",
+    "respuesta": "Tercia.",
+    "explicacion": "La tercia supera al doble par."
+  },
+  {
+    "id": "he-desempates-01",
+    "categoria": "desempates",
+    "pregunta": "Con el mismo par, ¿qué se compara después?",
+    "respuesta": "Los tres kickers de mayor a menor.",
+    "explicacion": "Se utiliza únicamente la mejor mano de cinco cartas."
+  },
+  {
+    "id": "he-desempates-02",
+    "categoria": "desempates",
+    "pregunta": "¿Qué se compara primero entre dos full houses?",
+    "respuesta": "El rango de la tercia.",
+    "explicacion": "Si coincide, se compara el par."
+  },
+  {
+    "id": "he-desempates-03",
+    "categoria": "desempates",
+    "pregunta": "¿Cómo se desempatan dos dobles pares?",
+    "respuesta": "Par mayor, par menor y kicker.",
+    "explicacion": "Se comparan en ese orden."
+  },
+  {
+    "id": "he-desempates-04",
+    "categoria": "desempates",
+    "pregunta": "¿Cómo se desempatan dos colores?",
+    "respuesta": "Los cinco rangos de mayor a menor.",
+    "explicacion": "El palo no otorga prioridad."
+  },
+  {
+    "id": "he-desempates-05",
+    "categoria": "desempates",
+    "pregunta": "¿Cómo se desempatan dos escaleras?",
+    "respuesta": "Por su carta más alta.",
+    "explicacion": "A-2-3-4-5 tiene altura cinco."
+  },
+  {
+    "id": "he-desempates-06",
+    "categoria": "desempates",
+    "pregunta": "¿Qué ocurre si las mejores cinco cartas son iguales?",
+    "respuesta": "Empate.",
+    "explicacion": "El bote se reparte entre los ganadores elegibles."
+  },
+  {
+    "id": "he-desempates-07",
+    "categoria": "desempates",
+    "pregunta": "¿Cómo se desempatan dos póker del mismo rango?",
+    "respuesta": "Por el kicker.",
+    "explicacion": "Solo se compara la quinta carta."
+  },
+  {
+    "id": "he-desempates-08",
+    "categoria": "desempates",
+    "pregunta": "¿Qué sucede si las cinco comunitarias son la mejor mano de todos?",
+    "respuesta": "Empatan los jugadores elegibles.",
+    "explicacion": "Las cartas privadas no añaden un sexto desempate."
+  },
+  {
+    "id": "he-desempates-09",
+    "categoria": "desempates",
+    "pregunta": "¿Qué cartas se comparan entre dos tercias iguales?",
+    "respuesta": "Los dos kickers.",
+    "explicacion": "Primero el más alto."
+  },
+  {
+    "id": "he-desempates-10",
+    "categoria": "desempates",
+    "pregunta": "Con dos tercias disponibles, ¿cómo se forma el full más alto?",
+    "respuesta": "Tercia mayor y par del otro rango.",
+    "explicacion": "Se seleccionan cinco cartas, no seis."
+  },
+  {
+    "id": "he-posiciones-01",
+    "categoria": "posiciones",
+    "pregunta": "¿Qué representa el botón D?",
+    "respuesta": "La posición nominal del repartidor.",
+    "explicacion": "El dealer físico permanece en su puesto."
+  },
+  {
+    "id": "he-posiciones-02",
+    "categoria": "posiciones",
+    "pregunta": "En mesa de tres o más, ¿quién coloca SB?",
+    "respuesta": "El primer asiento ocupado después del botón.",
+    "explicacion": "Se avanza en sentido horario."
+  },
+  {
+    "id": "he-posiciones-03",
+    "categoria": "posiciones",
+    "pregunta": "¿Quién coloca BB en mesa de tres o más?",
+    "respuesta": "El siguiente asiento ocupado después de SB.",
+    "explicacion": "Las ciegas son aportaciones obligatorias."
+  },
+  {
+    "id": "he-posiciones-04",
+    "categoria": "posiciones",
+    "pregunta": "¿Quién recibe primero en mesa de tres o más?",
+    "respuesta": "SB.",
+    "explicacion": "La última carta de cada vuelta corresponde al botón."
+  },
+  {
+    "id": "he-posiciones-05",
+    "categoria": "posiciones",
+    "pregunta": "¿Quién actúa primero preflop con tres o más?",
+    "respuesta": "El siguiente jugador elegible después de BB.",
+    "explicacion": "La acción gira en sentido horario."
+  },
+  {
+    "id": "he-posiciones-06",
+    "categoria": "posiciones",
+    "pregunta": "¿Quién actúa primero postflop?",
+    "respuesta": "El primer jugador elegible después del botón.",
+    "explicacion": "Se omiten retirados y quienes no pueden actuar."
+  },
+  {
+    "id": "he-posiciones-07",
+    "categoria": "posiciones",
+    "pregunta": "En heads-up, ¿quién coloca SB?",
+    "respuesta": "El botón.",
+    "explicacion": "El otro jugador coloca BB."
+  },
+  {
+    "id": "he-posiciones-08",
+    "categoria": "posiciones",
+    "pregunta": "En heads-up, ¿quién recibe primero?",
+    "respuesta": "BB.",
+    "explicacion": "El botón recibe al final de cada vuelta."
+  },
+  {
+    "id": "he-posiciones-09",
+    "categoria": "posiciones",
+    "pregunta": "En heads-up, ¿quién actúa primero preflop?",
+    "respuesta": "El botón (SB).",
+    "explicacion": "Es la excepción del procedimiento con dos jugadores."
+  },
+  {
+    "id": "he-posiciones-10",
+    "categoria": "posiciones",
+    "pregunta": "En heads-up, ¿quién actúa primero postflop?",
+    "respuesta": "BB, si corresponde actuar.",
+    "explicacion": "El botón actúa después."
+  },
+  {
+    "id": "he-posiciones-11",
+    "categoria": "posiciones",
+    "pregunta": "¿En qué sentido gira la acción?",
+    "respuesta": "Horario.",
+    "explicacion": "El orden depende de las posiciones, no del dealer físico."
+  },
+  {
+    "id": "he-posiciones-12",
+    "categoria": "posiciones",
+    "pregunta": "¿Qué se hace con un asiento vacío al repartir?",
+    "respuesta": "Se omite.",
+    "explicacion": "Solo reciben cartas los jugadores habilitados."
+  },
+  {
+    "id": "he-reparto-01",
+    "categoria": "reparto",
+    "pregunta": "¿Cuántas vueltas de cartas privadas hay?",
+    "respuesta": "Dos.",
+    "explicacion": "Una carta por jugador en cada vuelta."
+  },
+  {
+    "id": "he-reparto-02",
+    "categoria": "reparto",
+    "pregunta": "¿Cuántas cartas se queman antes del flop?",
+    "respuesta": "Una.",
+    "explicacion": "Luego se muestran tres comunitarias."
+  },
+  {
+    "id": "he-reparto-03",
+    "categoria": "reparto",
+    "pregunta": "¿Cuántas cartas se queman antes del turn?",
+    "respuesta": "Una.",
+    "explicacion": "Luego se muestra una comunitaria."
+  },
+  {
+    "id": "he-reparto-04",
+    "categoria": "reparto",
+    "pregunta": "¿Cuántas cartas se queman antes del river?",
+    "respuesta": "Una.",
+    "explicacion": "Luego se muestra la quinta comunitaria."
+  },
+  {
+    "id": "he-reparto-05",
+    "categoria": "reparto",
+    "pregunta": "¿Cuántas calles de apuestas tiene una ronda completa?",
+    "respuesta": "Cuatro.",
+    "explicacion": "Preflop, flop, turn y river."
+  },
+  {
+    "id": "he-reparto-06",
+    "categoria": "reparto",
+    "pregunta": "¿Cuándo se puede revelar la siguiente calle?",
+    "respuesta": "Cuando la calle anterior ha concluido.",
+    "explicacion": "Verifica que no haya jugadores pendientes de actuar."
+  },
+  {
+    "id": "he-reparto-07",
+    "categoria": "reparto",
+    "pregunta": "¿Qué ocurre con las cartas privadas de un fold?",
+    "respuesta": "Se llevan al muck siguiendo el protocolo.",
+    "explicacion": "No deben mezclarse con manos vivas ni mostrarse innecesariamente."
+  },
+  {
+    "id": "he-apuestas-01",
+    "categoria": "apuestas",
+    "pregunta": "¿Qué significa check?",
+    "respuesta": "Pasar sin aportar fichas.",
+    "explicacion": "Solo si no hay cantidad pendiente de igualar."
+  },
+  {
+    "id": "he-apuestas-02",
+    "categoria": "apuestas",
+    "pregunta": "¿Qué significa bet?",
+    "respuesta": "Abrir una apuesta.",
+    "explicacion": "Se distingue de subir una apuesta ya vigente."
+  },
+  {
+    "id": "he-apuestas-03",
+    "categoria": "apuestas",
+    "pregunta": "¿Qué significa call?",
+    "respuesta": "Igualar lo pendiente.",
+    "explicacion": "Se descuenta lo que el jugador ya aportó en esa calle."
+  },
+  {
+    "id": "he-apuestas-04",
+    "categoria": "apuestas",
+    "pregunta": "¿Qué significa raise?",
+    "respuesta": "Subir la apuesta vigente.",
+    "explicacion": "Debe respetar el mínimo o una excepción válida de all-in."
+  },
+  {
+    "id": "he-apuestas-05",
+    "categoria": "apuestas",
+    "pregunta": "¿Qué significa fold?",
+    "respuesta": "Retirarse de la mano.",
+    "explicacion": "Las aportaciones previas permanecen en el bote."
+  },
+  {
+    "id": "he-apuestas-06",
+    "categoria": "apuestas",
+    "pregunta": "¿Cómo se calcula la cantidad pendiente de igualar?",
+    "respuesta": "Apuesta vigente menos aportación individual.",
+    "explicacion": "Si el stack es inferior, el jugador puede hacer call all-in."
+  },
+  {
+    "id": "he-apuestas-07",
+    "categoria": "apuestas",
+    "pregunta": "¿Qué es el último incremento completo?",
+    "respuesta": "El tamaño de la última apuesta o subida completa válida.",
+    "explicacion": "Determina la próxima subida mínima en No-Limit."
+  },
+  {
+    "id": "he-apuestas-08",
+    "categoria": "apuestas",
+    "pregunta": "¿Cuál es la fórmula de subida mínima total?",
+    "respuesta": "Apuesta vigente + último incremento completo.",
+    "explicacion": "No equivale siempre al doble de la apuesta vigente."
+  },
+  {
+    "id": "he-apuestas-09",
+    "categoria": "apuestas",
+    "pregunta": "Si BB no enfrenta una subida preflop, ¿conserva su opción?",
+    "respuesta": "Sí.",
+    "explicacion": "Puede pasar o subir cuando le corresponde actuar."
+  },
+  {
+    "id": "he-apuestas-10",
+    "categoria": "apuestas",
+    "pregunta": "¿Qué hace una subida completa a los turnos?",
+    "respuesta": "Reabre la acción a quienes pueden responder.",
+    "explicacion": "No se salta a jugadores que deben decidir."
+  },
+  {
+    "id": "he-apuestas-11",
+    "categoria": "apuestas",
+    "pregunta": "¿Cuándo se devuelve una aportación no igualada?",
+    "respuesta": "Al resolver la calle o mano correspondiente.",
+    "explicacion": "El exceso sin rival no integra un bote disputado."
+  },
+  {
+    "id": "he-call-250-50",
+    "categoria": "apuestas",
+    "pregunta": "Apuesta vigente 250; aportación 50. ¿Cuánto falta para igualar?",
+    "respuesta": "200",
+    "explicacion": "250 − 50 = 200 fichas."
+  },
+  {
+    "id": "he-raise-250-100",
+    "categoria": "apuestas",
+    "pregunta": "Última subida completa de 100 a 250. ¿Nuevo total mínimo?",
+    "respuesta": "400",
+    "explicacion": "Incremento 150; se suma a 250."
+  },
+  {
+    "id": "he-call-400-100",
+    "categoria": "apuestas",
+    "pregunta": "Apuesta vigente 400; aportación 100. ¿Cuánto falta para igualar?",
+    "respuesta": "300",
+    "explicacion": "400 − 100 = 300 fichas."
+  },
+  {
+    "id": "he-raise-400-250",
+    "categoria": "apuestas",
+    "pregunta": "Última subida completa de 250 a 400. ¿Nuevo total mínimo?",
+    "respuesta": "550",
+    "explicacion": "Incremento 150; se suma a 400."
+  },
+  {
+    "id": "he-call-650-200",
+    "categoria": "apuestas",
+    "pregunta": "Apuesta vigente 650; aportación 200. ¿Cuánto falta para igualar?",
+    "respuesta": "450",
+    "explicacion": "650 − 200 = 450 fichas."
+  },
+  {
+    "id": "he-raise-650-400",
+    "categoria": "apuestas",
+    "pregunta": "Última subida completa de 400 a 650. ¿Nuevo total mínimo?",
+    "respuesta": "900",
+    "explicacion": "Incremento 250; se suma a 650."
+  },
+  {
+    "id": "he-call-1000-300",
+    "categoria": "apuestas",
+    "pregunta": "Apuesta vigente 1000; aportación 300. ¿Cuánto falta para igualar?",
+    "respuesta": "700",
+    "explicacion": "1000 − 300 = 700 fichas."
+  },
+  {
+    "id": "he-raise-1000-600",
+    "categoria": "apuestas",
+    "pregunta": "Última subida completa de 600 a 1000. ¿Nuevo total mínimo?",
+    "respuesta": "1400",
+    "explicacion": "Incremento 400; se suma a 1000."
+  },
+  {
+    "id": "he-botes-01",
+    "categoria": "botes",
+    "pregunta": "¿Qué es all-in?",
+    "respuesta": "Comprometer todas las fichas disponibles.",
+    "explicacion": "Un jugador con stack agotado no realiza nuevas apuestas."
+  },
+  {
+    "id": "he-botes-02",
+    "categoria": "botes",
+    "pregunta": "¿Qué determina el derecho a disputar un bote?",
+    "respuesta": "Aportación suficiente y mano elegible.",
+    "explicacion": "Un jugador retirado no puede ganarlo."
+  },
+  {
+    "id": "he-botes-03",
+    "categoria": "botes",
+    "pregunta": "¿Qué es el bote principal?",
+    "respuesta": "El primer nivel de aportaciones disputadas.",
+    "explicacion": "Puede incluir fichas de jugadores que se retiraron."
+  },
+  {
+    "id": "he-botes-04",
+    "categoria": "botes",
+    "pregunta": "¿Qué es un side pot?",
+    "respuesta": "Un bote adicional por aportaciones superiores.",
+    "explicacion": "Solo compiten los jugadores elegibles de ese nivel."
+  },
+  {
+    "id": "he-botes-05",
+    "categoria": "botes",
+    "pregunta": "¿Qué ocurre con las fichas de un jugador retirado?",
+    "respuesta": "Permanecen en los botes correspondientes.",
+    "explicacion": "Su mano deja de ser elegible."
+  },
+  {
+    "id": "he-botes-06",
+    "categoria": "botes",
+    "pregunta": "¿Qué ocurre con un nivel aportado por un único jugador?",
+    "respuesta": "Se devuelve el excedente no igualado.",
+    "explicacion": "No se crea un bote disputado de una sola aportación."
+  },
+  {
+    "id": "he-botes-07",
+    "categoria": "botes",
+    "pregunta": "Aporta A=100, B=200 y C=200. ¿Bote principal?",
+    "respuesta": "300.",
+    "explicacion": "100 × 3 = 300."
+  },
+  {
+    "id": "he-botes-08",
+    "categoria": "botes",
+    "pregunta": "Aporta A=100, B=200 y C=200. ¿Bote lateral?",
+    "respuesta": "200.",
+    "explicacion": "(200 − 100) × 2 = 200."
+  },
+  {
+    "id": "he-botes-09",
+    "categoria": "botes",
+    "pregunta": "Aporta A=100, B=300 y C=400. ¿Excedente?",
+    "respuesta": "100 a C.",
+    "explicacion": "Solo C aportó el tramo por encima de 300."
+  },
+  {
+    "id": "he-botes-10",
+    "categoria": "botes",
+    "pregunta": "Aporta A=100, B=200, C=400 y D=400. ¿Bote lateral superior?",
+    "respuesta": "400.",
+    "explicacion": "(400 − 200) × 2 = 400."
+  },
+  {
+    "id": "he-botes-11",
+    "categoria": "botes",
+    "pregunta": "¿Un jugador puede ganar un side pot sin ganar el principal?",
+    "respuesta": "Sí.",
+    "explicacion": "Cada bote se adjudica de manera independiente."
+  },
+  {
+    "id": "he-botes-12",
+    "categoria": "botes",
+    "pregunta": "Bote de 301 fichas y dos ganadores empatados. ¿Cuánto recibe cada uno antes de la ficha impar?",
+    "respuesta": "150 cada uno.",
+    "explicacion": "La ficha restante se asigna según el protocolo aplicable."
+  },
+  {
+    "id": "he-botes-13",
+    "categoria": "botes",
+    "pregunta": "En el modelo TDA de Hold’em, ¿quién recibe la ficha impar entre ganadores empatados?",
+    "respuesta": "El primer ganador a la izquierda del botón.",
+    "explicacion": "Se sigue el orden de mesa; confirmar reglas locales."
+  },
+  {
+    "id": "he-botes-14",
+    "categoria": "botes",
+    "pregunta": "¿Un all-in corto siempre reabre la acción para quien ya actuó?",
+    "respuesta": "No.",
+    "explicacion": "El aumento enfrentado debe alcanzar una subida completa según el contexto."
+  },
+  {
+    "id": "he-botes-15",
+    "categoria": "botes",
+    "pregunta": "Último incremento completo 100; aumento acumulado corto 50. ¿Reabre para quien ya actuó?",
+    "respuesta": "No.",
+    "explicacion": "50 no alcanza 100; se supone que no hay otra excepción."
+  },
+  {
+    "id": "he-botes-16",
+    "categoria": "botes",
+    "pregunta": "Último incremento completo 100; aumento acumulado corto 100. ¿Reabre para quien ya actuó?",
+    "respuesta": "Sí, bajo las condiciones del modelo.",
+    "explicacion": "El jugador enfrenta al menos un incremento completo y existe rival capaz de responder."
+  },
+  {
+    "id": "he-incidencia-01",
+    "categoria": "incidencias",
+    "pregunta": "La primera carta del reparto se gira por error del dealer en el asiento 2. No ha comenzado la acción. ¿Qué debes hacer?",
+    "respuesta": "Detener el reparto y solicitar la resolución del misdeal.",
+    "explicacion": "Es un error de reparto que debe resolverse antes de iniciar apuestas. Conserva el botón y las condiciones si se autoriza repetir. Referencia: TDA, regla 37."
+  },
+  {
+    "id": "he-incidencia-02",
+    "categoria": "incidencias",
+    "pregunta": "Se detectan dos cartas físicas idénticas en el mazo estándar. Ya se han realizado apuestas. ¿Cómo proceder?",
+    "respuesta": "Detener la mano, proteger el material y llamar al floor.",
+    "explicacion": "Un mazo defectuoso requiere detener el juego y resolver la devolución de apuestas bajo supervisión, incluso si ya hubo acción. Referencia: TDA, regla 37-E."
+  },
+  {
+    "id": "he-incidencia-03",
+    "categoria": "incidencias",
+    "pregunta": "Después de las ciegas, el asiento 2 iguala y el siguiente asiento 3 se retira, ambos en turno. ¿Ya existe acción sustancial?",
+    "respuesta": "Sí.",
+    "explicacion": "Dos acciones válidas en secuencia bastan si alguna compromete fichas voluntariamente. Las ciegas por sí mismas no cuentan. Referencia: TDA, regla 38."
+  },
+  {
+    "id": "he-incidencia-04",
+    "categoria": "incidencias",
+    "pregunta": "Los asientos 2 y 3 pasan en turno; nadie más ha actuado en esta calle. ¿Estos dos checks constituyen acción sustancial por sí solos?",
+    "respuesta": "No.",
+    "explicacion": "Dos checks sin aportación no satisfacen el criterio de dos acciones. Tres acciones en turno sí pueden satisfacerlo. Referencia: TDA, regla 38."
+  },
+  {
+    "id": "he-incidencia-05",
+    "categoria": "incidencias",
+    "pregunta": "El dealer coloca cuatro comunitarias al abrir el flop. Nadie ha actuado. ¿Cuál es el procedimiento inicial?",
+    "respuesta": "Detener la acción y solicitar al floor el procedimiento de corrección.",
+    "explicacion": "No elijas por intuición qué carta retirar. El procedimiento de corrección requiere intervención del floor y una selección aleatoria. Referencia: TDA, regla 41-A."
+  },
+  {
+    "id": "he-incidencia-06",
+    "categoria": "incidencias",
+    "pregunta": "El asiento 2 todavía debe actuar en el flop; el dealer revela el turn antes de tiempo. ¿Qué debes hacer primero?",
+    "respuesta": "Pausar la acción y conservar separada la carta prematura; llamar al floor.",
+    "explicacion": "La exposición cambia la información disponible. No improvises una nueva secuencia; el procedimiento depende de la calle y de la acción pendiente. Referencia: TDA, regla 41-C / RP-5."
+  },
+  {
+    "id": "he-incidencia-07",
+    "categoria": "incidencias",
+    "pregunta": "En una mano con al menos tres jugadores, 3 iguala 100 fichas antes de 2. 2 después iguala la misma apuesta. No hay otras acciones. ¿El call fuera de turno sigue comprometido?",
+    "respuesta": "Sí, porque la apuesta que enfrenta no cambió.",
+    "explicacion": "Restablece el turno; en este caso multiway la cantidad enfrentada permanece igual. Una eventual sanción corresponde al floor. Referencia: TDA, regla 55-A."
+  },
+  {
+    "id": "he-incidencia-08",
+    "categoria": "incidencias",
+    "pregunta": "En una mano multiway, 3 iguala 100 fuera de turno. El asiento omitido 2 realiza una subida completa a 200. Los jugadores tienen saldo suficiente. ¿Qué ocurre con el call fuera de turno?",
+    "respuesta": "No queda obligado al call anterior; recupera sus opciones cuando le toque.",
+    "explicacion": "La subida cambia lo que enfrenta el jugador. Gestiona la devolución de su apuesta fuera de turno según el protocolo. Referencia: TDA, regla 55-A."
+  },
+  {
+    "id": "he-incidencia-09",
+    "categoria": "incidencias",
+    "pregunta": "Solo quedan dos jugadores en la mano. El asiento 3 hace check fuera de turno; el asiento 2, a quien correspondía actuar, abre por 100. Según TDA 2026, ¿qué opciones tiene el asiento que hizo check fuera de turno?",
+    "respuesta": "Igualar o retirarse; no puede subir en esta calle.",
+    "explicacion": "En heads-up, la regla específica del check prematuro restringe las opciones ante una apuesta posterior del rival. Referencia: TDA, regla 55-B."
+  },
+  {
+    "id": "he-incidencia-10",
+    "categoria": "incidencias",
+    "pregunta": "El asiento 2, sin aporte previo en la calle, enfrenta 100 y coloca en silencio una ficha de 200, sin declarar raise. Tiene más fichas. ¿Cómo interpretas esa acción?",
+    "respuesta": "Call de la apuesta vigente, con cambio si corresponde.",
+    "explicacion": "Una ficha única de valor superior a lo pendiente no constituye por sí sola una subida frente a una apuesta. Referencia: TDA, regla 46."
+  },
+  {
+    "id": "he-incidencia-11",
+    "categoria": "incidencias",
+    "pregunta": "El asiento 2 hace una declaración verbal poco clara mientras coloca fichas. No se puede establecer de forma inequívoca cuál fue su primera acción. ¿Qué corresponde?",
+    "respuesta": "Conservar la apuesta y solicitar una resolución antes de continuar.",
+    "explicacion": "Aclara y conserva los hechos. Si la declaración y el movimiento no permiten determinar la apuesta, el floor resuelve. Referencia: TDA, regla 42 / 59."
+  },
+  {
+    "id": "he-incidencia-12",
+    "categoria": "incidencias",
+    "pregunta": "El asiento 2 no declara raise, coloca exactamente las 100 fichas del call y después vuelve a su stack para añadir más. ¿Qué haces con el segundo movimiento?",
+    "respuesta": "No aceptar una subida en varios movimientos sin declaración previa; aplicar el protocolo.",
+    "explicacion": "La acción inicial debe quedar definida antes de añadir fichas de nuevo; una subida no declarada no se completa así. Referencia: TDA, regla 44 / 58."
+  },
+  {
+    "id": "he-incidencia-13",
+    "categoria": "incidencias",
+    "pregunta": "El asiento 2 muestra solo una carta que podría formar la mano ganadora. Aún conserva la segunda. ¿Qué debe solicitar el dealer?",
+    "respuesta": "Que muestre sus dos cartas para verificar la mano.",
+    "explicacion": "La comprobación requiere las dos cartas privadas visibles. Si se niega, interviene el floor. Referencia: TDA, regla 14 / 16-A."
+  },
+  {
+    "id": "he-incidencia-14",
+    "categoria": "incidencias",
+    "pregunta": "Hay un jugador all-in y los demás han terminado toda la acción de apuestas de la mano. ¿Qué corresponde antes de completar las comunitarias?",
+    "respuesta": "Mostrar las manos activas que participan en los botes.",
+    "explicacion": "En el modelo de torneo, todas las manos que siguen disputando botes se exponen al terminar la acción de apuestas. Referencia: TDA, regla 17."
+  },
+  {
+    "id": "he-incidencia-15",
+    "categoria": "incidencias",
+    "pregunta": "El asiento 2 deja sus cartas boca abajo hacia el dealer; siguen separadas del muck y son plenamente identificables. Quiere mostrarlas. ¿Están automáticamente muertas?",
+    "respuesta": "No; protege las cartas y permite resolver su condición conforme al protocolo.",
+    "explicacion": "Descartar boca abajo no basta por sí solo para matar una mano todavía recuperable e identificable. No mezcles cartas disputadas. Referencia: TDA, regla 15 / 67."
+  },
+  {
+    "id": "he-incidencia-16",
+    "categoria": "incidencias",
+    "pregunta": "Antes de iniciar otra mano, el asiento 2 señala que el bote adjudicado podría estar mal contado. ¿Qué debes hacer?",
+    "respuesta": "Pausar, preservar las evidencias y revisar con el floor.",
+    "explicacion": "Mantén las fichas y cartas identificables para revisar la contabilidad y no compenses de forma informal. Referencia: TDA, regla 24."
+  },
+  {
+    "id": "he-incidencia-17",
+    "categoria": "incidencias",
+    "pregunta": "El asiento 3, ya retirado, recomienda al asiento 2 qué decisión tomar durante su turno. ¿Cómo intervienes?",
+    "respuesta": "Detener los consejos y aplicar el protocolo de conducta sin orientar al jugador.",
+    "explicacion": "La decisión pertenece al jugador activo; el dealer mantiene neutralidad y comunica infracciones al responsable. Referencia: TDA, regla 73."
+  }
+]

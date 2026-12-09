@@ -1,0 +1,10 @@
+const router = require('express').Router();
+const noStoreAcademico = require('../middlewares/noStoreAcademico.js');
+router.use(noStoreAcademico);
+const { autenticar, autorizar } = require('../middlewares/authMiddleware.js');
+const controller = require('../controllers/reviewControllers.js');
+router.get('/blackjack', autenticar, autorizar('participante'), controller.listar);
+router.post('/blackjack/:id', autenticar, autorizar('participante'), controller.valorar);
+router.get('/holdem', autenticar, autorizar('participante'), controller.listarHoldem);
+router.post('/holdem/:id', autenticar, autorizar('participante'), controller.valorarHoldem);
+module.exports = router;

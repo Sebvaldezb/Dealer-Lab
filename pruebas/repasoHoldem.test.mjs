@@ -1,0 +1,42 @@
+import assert from 'node:assert/strict';
+import {createRequire} from 'node:module';
+import {colaRepaso,resumenRepaso} from '../src/views/components/colaRepaso.mjs';
+import {evaluarCinco} from '../src/views/components/holdemManos.mjs';
+const require=createRequire(import.meta.url);
+const bj=require('../src/data/flashcardsBlackjack.json');
+const he=require('../src/data/flashcardsHoldem.json');
+const c=require('../src/controllers/reviewControllers.js');
+const {planificar}=require('../src/services/repasoEspaciado.js');
+assert.equal(bj.length,142);assert.equal(he.length,104);
+assert.equal(new Set([...bj,...he].map(t=>t.id)).size,246);
+const cats=new Set(he.map(t=>t.categoria));assert.equal(cats.size,8);
+assert.ok(he.every(t=>/^he-[a-z0-9-]{1,61}$/.test(t.id)&&t.pregunta&&t.respuesta&&t.explicacion));
+const visual=he.filter(t=>t.cartas);assert.equal(visual.length,11);
+for(const t of visual){const r=evaluarCinco(t.cartas);assert.equal(r.nombre,t.id==='he-rueda'?'Escalera':t.respuesta);if(t.id==='he-rueda')assert.deepEqual(r.clave,[4,5]);}
+const numeric=he.filter(t=>/^he-(call|raise)-/.test(t.id));assert.equal(numeric.length,8);
+for(const t of numeric){const [,tipo,cur,base]=t.id.split('-');assert.equal(Number(t.respuesta),tipo==='call'?Number(cur)-Number(base):2*Number(cur)-Number(base));}
+assert.equal(he.filter(t=>t.categoria==='incidencias').length,17);
+let s={racha:0};for(const d of [1,3,7,14,30,30]){s=planificar(s,'bien');assert.equal(s.minutos,d*1440);}assert.equal(planificar(s,'otra_vez').minutos,10);
+const ahora=1000000;const row={id_tarjeta:he[0].id,racha:1,total_repasos:1,errores:0,proxima_ms:ahora+86400000,pendiente:0};
+const rowBj={...row,id_tarjeta:bj[0].id};const due={...row,id_tarjeta:he[1].id,proxima_ms:ahora-1,pendiente:1};
+const estados=Object.fromEntries([row,rowBj,due].map(e=>[e.id_tarjeta,e]));
+assert.equal(colaRepaso(he,estados,'todas',ahora)[0].id,due.id_tarjeta);assert.equal(colaRepaso(he,estados,'todas',ahora).length,103);assert.deepEqual(resumenRepaso(he,estados,ahora),{total:104,nuevas:102,pendientes:1,programadas:1,repasos:2});
+let pruebas=0;
+function ejecutar(handler,{id=he[0].id,body={},steps=[],usuario=17}={}){pruebas++;return new Promise((resolve,reject)=>{let i=0;const res={code:200,status(n){this.code=n;return this},json(data){try{assert.equal(i,steps.length);resolve({code:this.code,data})}catch(e){reject(e)}}};const req={params:{id},body,usuario:{id_usuario:usuario},getConnection(cb){cb(null,{query(sql,params,done){try{const st=steps[i++];assert.ok(st,`consulta inesperada: ${sql}`);st.check?.(sql,params);done(st.err||null,st.result)}catch(e){reject(e)}}})}};handler(req,res)})}
+const listar={check:(sql,p)=>{assert.match(sql,/WHERE id_usuario=\?/);assert.deepEqual(p,[17])},result:[row,rowBj,due,{id_tarjeta:'retirada'}]};
+let r=await ejecutar(c.listarHoldem,{steps:[listar]});assert.equal(r.data.tarjetas.length,104);assert.deepEqual(r.data.estados,[row,due]);
+r=await ejecutar(c.listar,{steps:[listar]});assert.equal(r.data.tarjetas.length,142);assert.deepEqual(r.data.estados,[rowBj]);
+const body={valoracion:'bien',revision:0};
+assert.equal((await ejecutar(c.valorarHoldem,{id:bj[0].id,body})).code,400);
+assert.equal((await ejecutar(c.valorar,{id:he[0].id,body})).code,400);
+assert.equal((await ejecutar(c.valorarHoldem,{id:'he-inexistente',body})).code,400);
+assert.equal((await ejecutar(c.valorarHoldem,{body:{valoracion:'bien',revision:-1}})).code,400);
+const sel={check:(sql,p)=>{assert.match(sql,/WHERE id_usuario=\? AND id_tarjeta=\?/);assert.deepEqual(p,[17,he[0].id])},result:[]};
+assert.equal((await ejecutar(c.valorarHoldem,{body,steps:[sel,{check:(sql,p)=>{assert.match(sql,/INSERT INTO repaso_tarjetas/);assert.deepEqual(p,[17,he[0].id,1,0,'bien',1440])},result:{affectedRows:1}},{...sel,result:[row]}]})).code,200);
+assert.equal((await ejecutar(c.valorarHoldem,{body,steps:[sel,{err:{code:'ER_DUP_ENTRY'}}]})).code,409);
+assert.equal((await ejecutar(c.valorarHoldem,{body,steps:[{...sel,result:[row]}]})).code,409);
+assert.equal((await ejecutar(c.valorarHoldem,{body:{valoracion:'bien',revision:1},steps:[{...sel,result:[row]}]})).code,409);
+const update={check:(sql,p)=>{assert.match(sql,/total_repasos=\? AND proxima_revision<=UTC_TIMESTAMP\(\)/);assert.deepEqual(p,[0,1,'otra_vez',10,17,he[0].id,1])},result:{affectedRows:1}};
+assert.equal((await ejecutar(c.valorarHoldem,{body:{valoracion:'otra_vez',revision:1},steps:[{...sel,result:[{...row,pendiente:1}]},update,{...sel,result:[{...row,racha:0,total_repasos:2,errores:1}]}]})).code,200);
+assert.equal((await ejecutar(c.valorarHoldem,{body:{valoracion:'otra_vez',revision:1},steps:[{...sel,result:[{...row,pendiente:1}]},{...update,result:{affectedRows:0}}]})).code,409);
+console.log(`OK: ${he.length} tarjetas Holdem, ${cats.size} categorias, ${visual.length} manos visuales, ${numeric.length} calculos, ${pruebas} solicitudes simuladas; bancos aislados y 142 tarjetas Blackjack conservadas.`);

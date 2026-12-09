@@ -1,0 +1,1033 @@
+[
+  {
+    "id": "objetivo",
+    "categoria": "fundamentos",
+    "pregunta": "¿Contra quién compite cada jugador?",
+    "respuesta": "Contra la casa, representada por el dealer.",
+    "explicacion": "Cada posición se resuelve individualmente; no compite contra otros jugadores."
+  },
+  {
+    "id": "meta",
+    "categoria": "fundamentos",
+    "pregunta": "¿Es obligatorio llegar a 21 para ganar?",
+    "respuesta": "No.",
+    "explicacion": "Un total válido puede ganar si supera al dealer o si el dealer se pasa."
+  },
+  {
+    "id": "bust",
+    "categoria": "fundamentos",
+    "pregunta": "¿Qué significa pasarse?",
+    "respuesta": "Superar 21.",
+    "explicacion": "Una mano pasada pierde aunque el dealer también se pase."
+  },
+  {
+    "id": "push",
+    "categoria": "fundamentos",
+    "pregunta": "¿Qué significa push?",
+    "respuesta": "Empate; se devuelve la apuesta principal.",
+    "explicacion": "La ganancia neta de la apuesta principal es cero."
+  },
+  {
+    "id": "natural",
+    "categoria": "fundamentos",
+    "pregunta": "¿Qué es un Blackjack natural?",
+    "respuesta": "As y carta de valor diez en las dos cartas iniciales elegibles.",
+    "explicacion": "Un 21 de tres cartas no es natural. Las manos divididas están sujetas a reglas especiales."
+  },
+  {
+    "id": "figuras",
+    "categoria": "fundamentos",
+    "pregunta": "¿Cuánto vale cada J, Q o K?",
+    "respuesta": "10 puntos.",
+    "explicacion": "El rango determina el valor; el palo no lo modifica."
+  },
+  {
+    "id": "as",
+    "categoria": "fundamentos",
+    "pregunta": "¿Cuánto vale un As?",
+    "respuesta": "1 u 11.",
+    "explicacion": "Se usa 11 cuando es posible sin pasarse."
+  },
+  {
+    "id": "baraja",
+    "categoria": "fundamentos",
+    "pregunta": "¿Cuántas cartas tiene una baraja estándar sin comodines?",
+    "respuesta": "52.",
+    "explicacion": "Cuatro palos de 13 cartas."
+  },
+  {
+    "id": "dieces",
+    "categoria": "fundamentos",
+    "pregunta": "¿Cuántas cartas de valor diez hay en una baraja?",
+    "respuesta": "16.",
+    "explicacion": "Cuatro dieces y doce figuras."
+  },
+  {
+    "id": "suave",
+    "categoria": "fundamentos",
+    "pregunta": "¿Qué caracteriza una mano suave?",
+    "respuesta": "Un As contado como 11.",
+    "explicacion": "Si es necesario, ese As puede pasar a valer 1."
+  },
+  {
+    "id": "dura",
+    "categoria": "fundamentos",
+    "pregunta": "¿Qué caracteriza una mano dura?",
+    "respuesta": "No tiene un As contado como 11.",
+    "explicacion": "Puede contener ases, todos contabilizados como 1."
+  },
+  {
+    "id": "hit",
+    "categoria": "reglas",
+    "pregunta": "¿Qué significa hit?",
+    "respuesta": "Pedir otra carta.",
+    "explicacion": "El dealer debe verificar que la señal sea inequívoca."
+  },
+  {
+    "id": "stand",
+    "categoria": "reglas",
+    "pregunta": "¿Qué significa stand?",
+    "respuesta": "Plantarse.",
+    "explicacion": "La mano ya no recibe cartas por decisión del jugador."
+  },
+  {
+    "id": "double",
+    "categoria": "reglas",
+    "pregunta": "¿Qué implica un doble completo?",
+    "respuesta": "Duplicar la apuesta y recibir una sola carta adicional.",
+    "explicacion": "El doble se permite según el reglamento de la mesa."
+  },
+  {
+    "id": "split",
+    "categoria": "reglas",
+    "pregunta": "¿Qué implica dividir un par?",
+    "respuesta": "Crear dos manos con apuestas independientes.",
+    "explicacion": "Se añade la apuesta correspondiente; se liquida cada mano por separado."
+  },
+  {
+    "id": "das",
+    "categoria": "reglas",
+    "pregunta": "¿Qué significa DAS?",
+    "respuesta": "Doblar después de dividir.",
+    "explicacion": "Depende de la variante autorizada."
+  },
+  {
+    "id": "h17",
+    "categoria": "reglas",
+    "pregunta": "Con A + 6, ¿qué hace el dealer bajo H17?",
+    "respuesta": "Pide.",
+    "explicacion": "A + 6 es 17 suave. H17 exige pedir en ese caso."
+  },
+  {
+    "id": "s17",
+    "categoria": "reglas",
+    "pregunta": "Con A + 6, ¿qué hace el dealer bajo S17?",
+    "respuesta": "Se planta.",
+    "explicacion": "S17 exige plantarse en 17 suave."
+  },
+  {
+    "id": "17duro",
+    "categoria": "reglas",
+    "pregunta": "¿Qué hace el dealer con 17 duro?",
+    "respuesta": "Se planta bajo H17 y S17.",
+    "explicacion": "La diferencia entre esas reglas solo afecta al 17 suave."
+  },
+  {
+    "id": "16",
+    "categoria": "reglas",
+    "pregunta": "¿Qué hace el dealer con 16 válido bajo H17 o S17?",
+    "respuesta": "Pide.",
+    "explicacion": "El dealer aplica reglas obligatorias, no estrategia del jugador."
+  },
+  {
+    "id": "surrender",
+    "categoria": "reglas",
+    "pregunta": "¿Qué significa rendición tardía autorizada?",
+    "respuesta": "Abandonar una mano y perder la mitad de la apuesta.",
+    "explicacion": "Solo si la mesa la permite y se cumplen sus condiciones."
+  },
+  {
+    "id": "hole",
+    "categoria": "reglas",
+    "pregunta": "¿Qué es la carta oculta?",
+    "respuesta": "Carta del dealer que aún no se muestra.",
+    "explicacion": "Su uso y momento de comprobación dependen de la modalidad."
+  },
+  {
+    "id": "split21",
+    "categoria": "reglas",
+    "pregunta": "A + K después de una división: ¿es natural automáticamente?",
+    "respuesta": "No.",
+    "explicacion": "En reglas habituales es 21 ordinario; verifica el reglamento aplicable."
+  },
+  {
+    "id": "shoe",
+    "categoria": "operacion",
+    "pregunta": "¿Para qué sirve la zapata o shoe?",
+    "respuesta": "Contener las cartas preparadas para repartir.",
+    "explicacion": "Su uso sigue el procedimiento autorizado."
+  },
+  {
+    "id": "descarte",
+    "categoria": "operacion",
+    "pregunta": "¿Para qué sirve la bandeja de descarte?",
+    "respuesta": "Conservar las cartas utilizadas.",
+    "explicacion": "No reintegres cartas sin autorización."
+  },
+  {
+    "id": "corte",
+    "categoria": "operacion",
+    "pregunta": "¿La carta de corte se juega?",
+    "respuesta": "No.",
+    "explicacion": "Es un separador que señala un punto de corte o renovación."
+  },
+  {
+    "id": "bandeja",
+    "categoria": "operacion",
+    "pregunta": "¿Para qué sirve la bandeja de fichas?",
+    "respuesta": "Organizar las fichas por denominación.",
+    "explicacion": "Facilita controles de inventario y liquidación."
+  },
+  {
+    "id": "senales",
+    "categoria": "operacion",
+    "pregunta": "¿Qué hacer ante una señal ambigua?",
+    "respuesta": "Detener la acción y aclararla según el protocolo.",
+    "explicacion": "No supongas la intención del jugador."
+  },
+  {
+    "id": "error",
+    "categoria": "operacion",
+    "pregunta": "¿Qué hacer al detectar un pago incorrecto?",
+    "respuesta": "Conservar la situación y aplicar el protocolo con supervisión.",
+    "explicacion": "No improvises compensaciones en rondas posteriores."
+  },
+  {
+    "id": "expuesta",
+    "categoria": "operacion",
+    "pregunta": "¿Qué hacer ante una carta expuesta accidentalmente?",
+    "respuesta": "Detener y notificar conforme al reglamento.",
+    "explicacion": "No decidir por cuenta propia si se descarta o se juega."
+  },
+  {
+    "id": "limites",
+    "categoria": "operacion",
+    "pregunta": "¿Qué verificar antes de abrir la mesa?",
+    "respuesta": "Reglas, límites, equipo e inventario autorizados.",
+    "explicacion": "La señalización permite distinguir modalidades y pagos."
+  },
+  {
+    "id": "relevo",
+    "categoria": "operacion",
+    "pregunta": "¿Qué principio debe respetarse durante un relevo?",
+    "respuesta": "Transmitir el estado de mesa según el procedimiento.",
+    "explicacion": "Evita perder trazabilidad de incidencias e inventario."
+  },
+  {
+    "id": "asesoria",
+    "categoria": "operacion",
+    "pregunta": "¿Debe el dealer recomendar decisiones al jugador?",
+    "respuesta": "Debe seguir la política del establecimiento y mantener neutralidad.",
+    "explicacion": "Conocer estrategia no autoriza asesorar durante una apuesta."
+  },
+  {
+    "id": "responsable",
+    "categoria": "operacion",
+    "pregunta": "¿Qué hacer ante una solicitud de ayuda por juego problemático?",
+    "respuesta": "Canalizar al personal o recurso autorizado.",
+    "explicacion": "Mantén una comunicación respetuosa y evita promesas o diagnósticos."
+  },
+  {
+    "id": "prob",
+    "categoria": "matematicas",
+    "pregunta": "¿Cómo se calcula una probabilidad con resultados equiprobables?",
+    "respuesta": "Casos favorables ÷ casos posibles.",
+    "explicacion": "Identifica primero el espacio muestral."
+  },
+  {
+    "id": "prob-as",
+    "categoria": "matematicas",
+    "pregunta": "¿Probabilidad de sacar un As de una baraja completa?",
+    "respuesta": "4/52 = 1/13 ≈ 7.69%.",
+    "explicacion": "Hay cuatro ases entre 52 cartas."
+  },
+  {
+    "id": "prob-10",
+    "categoria": "matematicas",
+    "pregunta": "¿Probabilidad de sacar una carta de valor diez de una baraja completa?",
+    "respuesta": "16/52 = 4/13 ≈ 30.77%.",
+    "explicacion": "Cuenta 10, J, Q y K."
+  },
+  {
+    "id": "prob-natural",
+    "categoria": "matematicas",
+    "pregunta": "¿Probabilidad de natural en dos cartas de una baraja completa?",
+    "respuesta": "2 × 4 × 16 / (52 × 51) ≈ 4.83%.",
+    "explicacion": "El factor 2 considera ambos órdenes; no hay reemplazo."
+  },
+  {
+    "id": "sin-reemplazo",
+    "categoria": "matematicas",
+    "pregunta": "¿Qué cambia cuando una carta no se devuelve?",
+    "respuesta": "El número y la composición de las cartas disponibles.",
+    "explicacion": "La probabilidad de la siguiente extracción puede cambiar."
+  },
+  {
+    "id": "ev",
+    "categoria": "matematicas",
+    "pregunta": "¿Qué significa valor esperado?",
+    "respuesta": "Promedio teórico de resultados ponderados por su probabilidad.",
+    "explicacion": "No predice el resultado de una ronda individual."
+  },
+  {
+    "id": "ventaja",
+    "categoria": "matematicas",
+    "pregunta": "¿Qué expresa la ventaja de la casa?",
+    "respuesta": "La pérdida esperada relativa a la apuesta de referencia.",
+    "explicacion": "Depende de las reglas y supuestos de estrategia; no garantiza una pérdida en cada ronda."
+  },
+  {
+    "id": "varianza",
+    "categoria": "matematicas",
+    "pregunta": "¿Qué describe la variabilidad?",
+    "respuesta": "La dispersión de resultados respecto a su promedio.",
+    "explicacion": "Un resultado individual puede diferir del valor esperado."
+  },
+  {
+    "id": "estrategia",
+    "categoria": "matematicas",
+    "pregunta": "¿Es universal una tabla de estrategia básica?",
+    "respuesta": "No.",
+    "explicacion": "Depende de barajas, reglas de doble, división, rendición y 17 suave."
+  },
+  {
+    "id": "bust-cond",
+    "categoria": "matematicas",
+    "pregunta": "¿Qué debes comprobar antes de interpretar una tabla del dealer?",
+    "respuesta": "Barajas, H17/S17 y si el natural fue descartado.",
+    "explicacion": "Las probabilidades condicionadas no equivalen a las incondicionales."
+  },
+  {
+    "id": "ganancia",
+    "categoria": "pagos",
+    "pregunta": "¿La ganancia incluye la apuesta original?",
+    "respuesta": "No.",
+    "explicacion": "Retorno total = apuesta recuperada + ganancia, cuando corresponde."
+  },
+  {
+    "id": "11",
+    "categoria": "pagos",
+    "pregunta": "¿Cuánto gana una apuesta ordinaria de $100 a 1:1?",
+    "respuesta": "$100.",
+    "explicacion": "Retorno total: $200."
+  },
+  {
+    "id": "32",
+    "categoria": "pagos",
+    "pregunta": "¿Qué significa 3:2?",
+    "respuesta": "3 unidades de ganancia por cada 2 apostadas.",
+    "explicacion": "Equivale a multiplicar la apuesta por 1.5."
+  },
+  {
+    "id": "65",
+    "categoria": "pagos",
+    "pregunta": "¿Qué significa 6:5?",
+    "respuesta": "6 unidades de ganancia por cada 5 apostadas.",
+    "explicacion": "Equivale a multiplicar por 1.2."
+  },
+  {
+    "id": "seguro",
+    "categoria": "pagos",
+    "pregunta": "¿Cuál es el pago ordinario de un seguro ganador?",
+    "respuesta": "2:1 de ganancia sobre el seguro.",
+    "explicacion": "Se liquida independientemente de la apuesta principal."
+  },
+  {
+    "id": "seguro-max",
+    "categoria": "pagos",
+    "pregunta": "¿Cuál es el máximo habitual del seguro?",
+    "respuesta": "La mitad de la apuesta principal.",
+    "explicacion": "Se ofrece cuando el dealer muestra As, según el reglamento."
+  },
+  {
+    "id": "even",
+    "categoria": "pagos",
+    "pregunta": "¿En qué caso el seguro completo equivale a even money?",
+    "respuesta": "Natural 3:2 elegible, As del dealer y seguro por media apuesta.",
+    "explicacion": "Con seguro 2:1 se obtiene ganancia neta 1:1 en ambos resultados del dealer."
+  },
+  {
+    "id": "pareja",
+    "categoria": "pagos",
+    "pregunta": "¿Qué cartas considera Perfect Pairs?",
+    "respuesta": "Las dos primeras cartas del jugador.",
+    "explicacion": "Categorías y pagos dependen de la tabla autorizada."
+  },
+  {
+    "id": "213",
+    "categoria": "pagos",
+    "pregunta": "¿Qué cartas considera normalmente 21+3?",
+    "respuesta": "Dos iniciales del jugador y la visible del dealer.",
+    "explicacion": "Se evalúa una combinación de tres cartas; usa la tabla de la versión autorizada."
+  },
+  {
+    "id": "fichas",
+    "categoria": "pagos",
+    "pregunta": "¿Qué hacer si no puedes construir un pago exacto con las fichas disponibles?",
+    "respuesta": "Aplicar el procedimiento autorizado o consultar supervisión.",
+    "explicacion": "No redondees importes por iniciativa propia."
+  },
+  {
+    "id": "regla1",
+    "categoria": "metodo",
+    "pregunta": "Decena par y unidad 0: ¿terminación y ajuste?",
+    "respuesta": "0; sin ajuste.",
+    "explicacion": "Las decenas pares dejan cero unidades en la ganancia 3:2."
+  },
+  {
+    "id": "regla2",
+    "categoria": "metodo",
+    "pregunta": "Decena par y unidad 5: ¿terminación y ajuste?",
+    "respuesta": "7.5; sin ajuste.",
+    "explicacion": "Las cinco unidades aportan 7.5."
+  },
+  {
+    "id": "regla3",
+    "categoria": "metodo",
+    "pregunta": "Decena impar y unidad 0: ¿terminación y ajuste?",
+    "respuesta": "5; sin ajuste.",
+    "explicacion": "Las decenas impares dejan cinco unidades."
+  },
+  {
+    "id": "regla4",
+    "categoria": "metodo",
+    "pregunta": "Decena impar y unidad 5: ¿terminación y ajuste?",
+    "respuesta": "2.5; +1 a B.",
+    "explicacion": "5 + 7.5 = 12.5: una decena adicional y 2.5 restantes."
+  },
+  {
+    "id": "prefijo",
+    "categoria": "metodo",
+    "pregunta": "¿Qué significa 110 | 2.5?",
+    "respuesta": "1,102.50.",
+    "explicacion": "El prefijo cuenta decenas: 110 × 10 + 2.5."
+  },
+  {
+    "id": "a",
+    "categoria": "metodo",
+    "pregunta": "¿Qué representa A(h)?",
+    "respuesta": "15 × h.",
+    "explicacion": "Es la aportación del bloque de centenas expresada en decenas de ganancia."
+  },
+  {
+    "id": "b",
+    "categoria": "metodo",
+    "pregunta": "¿Qué representa B(d)?",
+    "respuesta": "La parte entera de 1.5 × d.",
+    "explicacion": "Es el número de decenas completas que aporta la cifra de decenas."
+  },
+  {
+    "id": "vecino",
+    "categoria": "metodo",
+    "pregunta": "En el algoritmo del vecino impar, ¿cuándo se añade 5?",
+    "respuesta": "Si el vecino inmediato izquierdo es impar.",
+    "explicacion": "No confundir con el acarreo de una columna."
+  },
+  {
+    "id": "acarreo",
+    "categoria": "metodo",
+    "pregunta": "¿Cuándo se añade 1 por acarreo?",
+    "respuesta": "Cuando la columna anterior produjo una decena.",
+    "explicacion": "El acarreo llega desde la derecha; el +5 depende del vecino izquierdo."
+  },
+  {
+    "id": "decimal",
+    "categoria": "metodo",
+    "pregunta": "¿Qué terminación decimal tiene el pago 3:2 de un entero impar?",
+    "respuesta": "0.5.",
+    "explicacion": "Un entero par produce un resultado entero."
+  },
+  {
+    "id": "a-00",
+    "categoria": "tabla_a",
+    "pregunta": "Tabla A: ¿A(0)?",
+    "respuesta": "0",
+    "explicacion": "0 × 15 = 0. En el método representa decenas completas de ganancia."
+  },
+  {
+    "id": "a-01",
+    "categoria": "tabla_a",
+    "pregunta": "Tabla A: ¿A(1)?",
+    "respuesta": "15",
+    "explicacion": "1 × 15 = 15. En el método representa decenas completas de ganancia."
+  },
+  {
+    "id": "a-02",
+    "categoria": "tabla_a",
+    "pregunta": "Tabla A: ¿A(2)?",
+    "respuesta": "30",
+    "explicacion": "2 × 15 = 30. En el método representa decenas completas de ganancia."
+  },
+  {
+    "id": "a-03",
+    "categoria": "tabla_a",
+    "pregunta": "Tabla A: ¿A(3)?",
+    "respuesta": "45",
+    "explicacion": "3 × 15 = 45. En el método representa decenas completas de ganancia."
+  },
+  {
+    "id": "a-04",
+    "categoria": "tabla_a",
+    "pregunta": "Tabla A: ¿A(4)?",
+    "respuesta": "60",
+    "explicacion": "4 × 15 = 60. En el método representa decenas completas de ganancia."
+  },
+  {
+    "id": "a-05",
+    "categoria": "tabla_a",
+    "pregunta": "Tabla A: ¿A(5)?",
+    "respuesta": "75",
+    "explicacion": "5 × 15 = 75. En el método representa decenas completas de ganancia."
+  },
+  {
+    "id": "a-06",
+    "categoria": "tabla_a",
+    "pregunta": "Tabla A: ¿A(6)?",
+    "respuesta": "90",
+    "explicacion": "6 × 15 = 90. En el método representa decenas completas de ganancia."
+  },
+  {
+    "id": "a-07",
+    "categoria": "tabla_a",
+    "pregunta": "Tabla A: ¿A(7)?",
+    "respuesta": "105",
+    "explicacion": "7 × 15 = 105. En el método representa decenas completas de ganancia."
+  },
+  {
+    "id": "a-08",
+    "categoria": "tabla_a",
+    "pregunta": "Tabla A: ¿A(8)?",
+    "respuesta": "120",
+    "explicacion": "8 × 15 = 120. En el método representa decenas completas de ganancia."
+  },
+  {
+    "id": "a-09",
+    "categoria": "tabla_a",
+    "pregunta": "Tabla A: ¿A(9)?",
+    "respuesta": "135",
+    "explicacion": "9 × 15 = 135. En el método representa decenas completas de ganancia."
+  },
+  {
+    "id": "a-10",
+    "categoria": "tabla_a",
+    "pregunta": "Tabla A: ¿A(10)?",
+    "respuesta": "150",
+    "explicacion": "10 × 15 = 150. En el método representa decenas completas de ganancia."
+  },
+  {
+    "id": "a-11",
+    "categoria": "tabla_a",
+    "pregunta": "Tabla A: ¿A(11)?",
+    "respuesta": "165",
+    "explicacion": "11 × 15 = 165. En el método representa decenas completas de ganancia."
+  },
+  {
+    "id": "a-12",
+    "categoria": "tabla_a",
+    "pregunta": "Tabla A: ¿A(12)?",
+    "respuesta": "180",
+    "explicacion": "12 × 15 = 180. En el método representa decenas completas de ganancia."
+  },
+  {
+    "id": "a-13",
+    "categoria": "tabla_a",
+    "pregunta": "Tabla A: ¿A(13)?",
+    "respuesta": "195",
+    "explicacion": "13 × 15 = 195. En el método representa decenas completas de ganancia."
+  },
+  {
+    "id": "a-14",
+    "categoria": "tabla_a",
+    "pregunta": "Tabla A: ¿A(14)?",
+    "respuesta": "210",
+    "explicacion": "14 × 15 = 210. En el método representa decenas completas de ganancia."
+  },
+  {
+    "id": "a-15",
+    "categoria": "tabla_a",
+    "pregunta": "Tabla A: ¿A(15)?",
+    "respuesta": "225",
+    "explicacion": "15 × 15 = 225. En el método representa decenas completas de ganancia."
+  },
+  {
+    "id": "a-16",
+    "categoria": "tabla_a",
+    "pregunta": "Tabla A: ¿A(16)?",
+    "respuesta": "240",
+    "explicacion": "16 × 15 = 240. En el método representa decenas completas de ganancia."
+  },
+  {
+    "id": "a-17",
+    "categoria": "tabla_a",
+    "pregunta": "Tabla A: ¿A(17)?",
+    "respuesta": "255",
+    "explicacion": "17 × 15 = 255. En el método representa decenas completas de ganancia."
+  },
+  {
+    "id": "a-18",
+    "categoria": "tabla_a",
+    "pregunta": "Tabla A: ¿A(18)?",
+    "respuesta": "270",
+    "explicacion": "18 × 15 = 270. En el método representa decenas completas de ganancia."
+  },
+  {
+    "id": "a-19",
+    "categoria": "tabla_a",
+    "pregunta": "Tabla A: ¿A(19)?",
+    "respuesta": "285",
+    "explicacion": "19 × 15 = 285. En el método representa decenas completas de ganancia."
+  },
+  {
+    "id": "a-20",
+    "categoria": "tabla_a",
+    "pregunta": "Tabla A: ¿A(20)?",
+    "respuesta": "300",
+    "explicacion": "20 × 15 = 300. En el método representa decenas completas de ganancia."
+  },
+  {
+    "id": "b-0",
+    "categoria": "tabla_b",
+    "pregunta": "Tabla B: ¿B(0)?",
+    "respuesta": "0",
+    "explicacion": "Parte entera de 0 × 1.5 = 0."
+  },
+  {
+    "id": "b-1",
+    "categoria": "tabla_b",
+    "pregunta": "Tabla B: ¿B(1)?",
+    "respuesta": "1",
+    "explicacion": "Parte entera de 1 × 1.5 = 1."
+  },
+  {
+    "id": "b-2",
+    "categoria": "tabla_b",
+    "pregunta": "Tabla B: ¿B(2)?",
+    "respuesta": "3",
+    "explicacion": "Parte entera de 2 × 1.5 = 3."
+  },
+  {
+    "id": "b-3",
+    "categoria": "tabla_b",
+    "pregunta": "Tabla B: ¿B(3)?",
+    "respuesta": "4",
+    "explicacion": "Parte entera de 3 × 1.5 = 4."
+  },
+  {
+    "id": "b-4",
+    "categoria": "tabla_b",
+    "pregunta": "Tabla B: ¿B(4)?",
+    "respuesta": "6",
+    "explicacion": "Parte entera de 4 × 1.5 = 6."
+  },
+  {
+    "id": "b-5",
+    "categoria": "tabla_b",
+    "pregunta": "Tabla B: ¿B(5)?",
+    "respuesta": "7",
+    "explicacion": "Parte entera de 5 × 1.5 = 7."
+  },
+  {
+    "id": "b-6",
+    "categoria": "tabla_b",
+    "pregunta": "Tabla B: ¿B(6)?",
+    "respuesta": "9",
+    "explicacion": "Parte entera de 6 × 1.5 = 9."
+  },
+  {
+    "id": "b-7",
+    "categoria": "tabla_b",
+    "pregunta": "Tabla B: ¿B(7)?",
+    "respuesta": "10",
+    "explicacion": "Parte entera de 7 × 1.5 = 10."
+  },
+  {
+    "id": "b-8",
+    "categoria": "tabla_b",
+    "pregunta": "Tabla B: ¿B(8)?",
+    "respuesta": "12",
+    "explicacion": "Parte entera de 8 × 1.5 = 12."
+  },
+  {
+    "id": "b-9",
+    "categoria": "tabla_b",
+    "pregunta": "Tabla B: ¿B(9)?",
+    "respuesta": "13",
+    "explicacion": "Parte entera de 9 × 1.5 = 13."
+  },
+  {
+    "id": "mano-as6",
+    "categoria": "manos",
+    "pregunta": "¿Cuál es el total y la clasificación de esta mano?",
+    "respuesta": "17; suave.",
+    "explicacion": "Suma las cartas numéricas y figuras; cuenta un As como 11 solo si no supera 21.",
+    "cartas": [
+      "A♠",
+      "6♥"
+    ]
+  },
+  {
+    "id": "mano-as6diez",
+    "categoria": "manos",
+    "pregunta": "¿Cuál es el total y la clasificación de esta mano?",
+    "respuesta": "17; dura.",
+    "explicacion": "Suma las cartas numéricas y figuras; cuenta un As como 11 solo si no supera 21.",
+    "cartas": [
+      "A♠",
+      "6♥",
+      "10♣"
+    ]
+  },
+  {
+    "id": "mano-dobleas",
+    "categoria": "manos",
+    "pregunta": "¿Cuál es el total y la clasificación de esta mano?",
+    "respuesta": "21; suave, no natural.",
+    "explicacion": "Suma las cartas numéricas y figuras; cuenta un As como 11 solo si no supera 21.",
+    "cartas": [
+      "A♠",
+      "A♦",
+      "9♣"
+    ]
+  },
+  {
+    "id": "mano-asrey",
+    "categoria": "manos",
+    "pregunta": "¿Cuál es el total y la clasificación de esta mano?",
+    "respuesta": "21; natural si es inicial elegible.",
+    "explicacion": "Suma las cartas numéricas y figuras; cuenta un As como 11 solo si no supera 21.",
+    "cartas": [
+      "A♣",
+      "K♦"
+    ]
+  },
+  {
+    "id": "mano-figuras20",
+    "categoria": "manos",
+    "pregunta": "¿Cuál es el total y la clasificación de esta mano?",
+    "respuesta": "20; dura.",
+    "explicacion": "Suma las cartas numéricas y figuras; cuenta un As como 11 solo si no supera 21.",
+    "cartas": [
+      "Q♣",
+      "K♥"
+    ]
+  },
+  {
+    "id": "mano-pasada",
+    "categoria": "manos",
+    "pregunta": "¿Cuál es el total y la clasificación de esta mano?",
+    "respuesta": "23; pasada.",
+    "explicacion": "Suma las cartas numéricas y figuras; cuenta un As como 11 solo si no supera 21.",
+    "cartas": [
+      "10♠",
+      "8♦",
+      "5♥"
+    ]
+  },
+  {
+    "id": "mano-ases16",
+    "categoria": "manos",
+    "pregunta": "¿Cuál es el total y la clasificación de esta mano?",
+    "respuesta": "16; dura.",
+    "explicacion": "Suma las cartas numéricas y figuras; cuenta un As como 11 solo si no supera 21.",
+    "cartas": [
+      "A♠",
+      "A♦",
+      "4♣",
+      "K♥"
+    ]
+  },
+  {
+    "id": "mano-par8",
+    "categoria": "manos",
+    "pregunta": "¿Cuál es el total y la clasificación de esta mano?",
+    "respuesta": "16; dura; par de ochos.",
+    "explicacion": "Suma las cartas numéricas y figuras; cuenta un As como 11 solo si no supera 21.",
+    "cartas": [
+      "8♠",
+      "8♥"
+    ]
+  },
+  {
+    "id": "p32-25",
+    "categoria": "calculo",
+    "pregunta": "Ganancia 3:2 de $25:",
+    "respuesta": "$37.50",
+    "explicacion": "25 × 3 ÷ 2. No incluye la apuesta original."
+  },
+  {
+    "id": "p32-35",
+    "categoria": "calculo",
+    "pregunta": "Ganancia 3:2 de $35:",
+    "respuesta": "$52.50",
+    "explicacion": "35 × 3 ÷ 2. No incluye la apuesta original."
+  },
+  {
+    "id": "p32-175",
+    "categoria": "calculo",
+    "pregunta": "Ganancia 3:2 de $175:",
+    "respuesta": "$262.50",
+    "explicacion": "175 × 3 ÷ 2. No incluye la apuesta original."
+  },
+  {
+    "id": "p32-245",
+    "categoria": "calculo",
+    "pregunta": "Ganancia 3:2 de $245:",
+    "respuesta": "$367.50",
+    "explicacion": "245 × 3 ÷ 2. No incluye la apuesta original."
+  },
+  {
+    "id": "p32-375",
+    "categoria": "calculo",
+    "pregunta": "Ganancia 3:2 de $375:",
+    "respuesta": "$562.50",
+    "explicacion": "375 × 3 ÷ 2. No incluye la apuesta original."
+  },
+  {
+    "id": "p32-550",
+    "categoria": "calculo",
+    "pregunta": "Ganancia 3:2 de $550:",
+    "respuesta": "$825.00",
+    "explicacion": "550 × 3 ÷ 2. No incluye la apuesta original."
+  },
+  {
+    "id": "p32-685",
+    "categoria": "calculo",
+    "pregunta": "Ganancia 3:2 de $685:",
+    "respuesta": "$1,027.50",
+    "explicacion": "685 × 3 ÷ 2. No incluye la apuesta original."
+  },
+  {
+    "id": "p32-695",
+    "categoria": "calculo",
+    "pregunta": "Ganancia 3:2 de $695:",
+    "respuesta": "$1,042.50",
+    "explicacion": "695 × 3 ÷ 2. No incluye la apuesta original."
+  },
+  {
+    "id": "p32-730",
+    "categoria": "calculo",
+    "pregunta": "Ganancia 3:2 de $730:",
+    "respuesta": "$1,095.00",
+    "explicacion": "730 × 3 ÷ 2. No incluye la apuesta original."
+  },
+  {
+    "id": "p32-735",
+    "categoria": "calculo",
+    "pregunta": "Ganancia 3:2 de $735:",
+    "respuesta": "$1,102.50",
+    "explicacion": "735 × 3 ÷ 2. No incluye la apuesta original."
+  },
+  {
+    "id": "p32-740",
+    "categoria": "calculo",
+    "pregunta": "Ganancia 3:2 de $740:",
+    "respuesta": "$1,110.00",
+    "explicacion": "740 × 3 ÷ 2. No incluye la apuesta original."
+  },
+  {
+    "id": "p32-745",
+    "categoria": "calculo",
+    "pregunta": "Ganancia 3:2 de $745:",
+    "respuesta": "$1,117.50",
+    "explicacion": "745 × 3 ÷ 2. No incluye la apuesta original."
+  },
+  {
+    "id": "p32-890",
+    "categoria": "calculo",
+    "pregunta": "Ganancia 3:2 de $890:",
+    "respuesta": "$1,335.00",
+    "explicacion": "890 × 3 ÷ 2. No incluye la apuesta original."
+  },
+  {
+    "id": "p32-995",
+    "categoria": "calculo",
+    "pregunta": "Ganancia 3:2 de $995:",
+    "respuesta": "$1,492.50",
+    "explicacion": "995 × 3 ÷ 2. No incluye la apuesta original."
+  },
+  {
+    "id": "p32-1125",
+    "categoria": "calculo",
+    "pregunta": "Ganancia 3:2 de $1,125:",
+    "respuesta": "$1,687.50",
+    "explicacion": "1,125 × 3 ÷ 2. No incluye la apuesta original."
+  },
+  {
+    "id": "p32-1250",
+    "categoria": "calculo",
+    "pregunta": "Ganancia 3:2 de $1,250:",
+    "respuesta": "$1,875.00",
+    "explicacion": "1,250 × 3 ÷ 2. No incluye la apuesta original."
+  },
+  {
+    "id": "p32-1345",
+    "categoria": "calculo",
+    "pregunta": "Ganancia 3:2 de $1,345:",
+    "respuesta": "$2,017.50",
+    "explicacion": "1,345 × 3 ÷ 2. No incluye la apuesta original."
+  },
+  {
+    "id": "p32-1375",
+    "categoria": "calculo",
+    "pregunta": "Ganancia 3:2 de $1,375:",
+    "respuesta": "$2,062.50",
+    "explicacion": "1,375 × 3 ÷ 2. No incluye la apuesta original."
+  },
+  {
+    "id": "p32-1685",
+    "categoria": "calculo",
+    "pregunta": "Ganancia 3:2 de $1,685:",
+    "respuesta": "$2,527.50",
+    "explicacion": "1,685 × 3 ÷ 2. No incluye la apuesta original."
+  },
+  {
+    "id": "p32-1735",
+    "categoria": "calculo",
+    "pregunta": "Ganancia 3:2 de $1,735:",
+    "respuesta": "$2,602.50",
+    "explicacion": "1,735 × 3 ÷ 2. No incluye la apuesta original."
+  },
+  {
+    "id": "p32-1835",
+    "categoria": "calculo",
+    "pregunta": "Ganancia 3:2 de $1,835:",
+    "respuesta": "$2,752.50",
+    "explicacion": "1,835 × 3 ÷ 2. No incluye la apuesta original."
+  },
+  {
+    "id": "p32-1995",
+    "categoria": "calculo",
+    "pregunta": "Ganancia 3:2 de $1,995:",
+    "respuesta": "$2,992.50",
+    "explicacion": "1,995 × 3 ÷ 2. No incluye la apuesta original."
+  },
+  {
+    "id": "p32-2000",
+    "categoria": "calculo",
+    "pregunta": "Ganancia 3:2 de $2,000:",
+    "respuesta": "$3,000.00",
+    "explicacion": "2,000 × 3 ÷ 2. No incluye la apuesta original."
+  },
+  {
+    "id": "p32-2425",
+    "categoria": "calculo",
+    "pregunta": "Ganancia 3:2 de $2,425:",
+    "respuesta": "$3,637.50",
+    "explicacion": "2,425 × 3 ÷ 2. No incluye la apuesta original."
+  },
+  {
+    "id": "p32-3565",
+    "categoria": "calculo",
+    "pregunta": "Ganancia 3:2 de $3,565:",
+    "respuesta": "$5,347.50",
+    "explicacion": "3,565 × 3 ÷ 2. No incluye la apuesta original."
+  },
+  {
+    "id": "p32-5395",
+    "categoria": "calculo",
+    "pregunta": "Ganancia 3:2 de $5,395:",
+    "respuesta": "$8,092.50",
+    "explicacion": "5,395 × 3 ÷ 2. No incluye la apuesta original."
+  },
+  {
+    "id": "p32-6825",
+    "categoria": "calculo",
+    "pregunta": "Ganancia 3:2 de $6,825:",
+    "respuesta": "$10,237.50",
+    "explicacion": "6,825 × 3 ÷ 2. No incluye la apuesta original."
+  },
+  {
+    "id": "p32-6835",
+    "categoria": "calculo",
+    "pregunta": "Ganancia 3:2 de $6,835:",
+    "respuesta": "$10,252.50",
+    "explicacion": "6,835 × 3 ÷ 2. No incluye la apuesta original."
+  },
+  {
+    "id": "p32-9975",
+    "categoria": "calculo",
+    "pregunta": "Ganancia 3:2 de $9,975:",
+    "respuesta": "$14,962.50",
+    "explicacion": "9,975 × 3 ÷ 2. No incluye la apuesta original."
+  },
+  {
+    "id": "p32-37685",
+    "categoria": "calculo",
+    "pregunta": "Ganancia 3:2 de $37,685:",
+    "respuesta": "$56,527.50",
+    "explicacion": "37,685 × 3 ÷ 2. No incluye la apuesta original."
+  },
+  {
+    "id": "p32-58375",
+    "categoria": "calculo",
+    "pregunta": "Ganancia 3:2 de $58,375:",
+    "respuesta": "$87,562.50",
+    "explicacion": "58,375 × 3 ÷ 2. No incluye la apuesta original."
+  },
+  {
+    "id": "p32-98765",
+    "categoria": "calculo",
+    "pregunta": "Ganancia 3:2 de $98,765:",
+    "respuesta": "$148,147.50",
+    "explicacion": "98,765 × 3 ÷ 2. No incluye la apuesta original."
+  },
+  {
+    "id": "p65-25",
+    "categoria": "calculo",
+    "pregunta": "Ganancia 6:5 de $25:",
+    "respuesta": "$30.00",
+    "explicacion": "25 × 6 ÷ 5. No incluye la apuesta original."
+  },
+  {
+    "id": "p65-100",
+    "categoria": "calculo",
+    "pregunta": "Ganancia 6:5 de $100:",
+    "respuesta": "$120.00",
+    "explicacion": "100 × 6 ÷ 5. No incluye la apuesta original."
+  },
+  {
+    "id": "p65-175",
+    "categoria": "calculo",
+    "pregunta": "Ganancia 6:5 de $175:",
+    "respuesta": "$210.00",
+    "explicacion": "175 × 6 ÷ 5. No incluye la apuesta original."
+  },
+  {
+    "id": "p65-735",
+    "categoria": "calculo",
+    "pregunta": "Ganancia 6:5 de $735:",
+    "respuesta": "$882.00",
+    "explicacion": "735 × 6 ÷ 5. No incluye la apuesta original."
+  },
+  {
+    "id": "p65-1345",
+    "categoria": "calculo",
+    "pregunta": "Ganancia 6:5 de $1,345:",
+    "respuesta": "$1,614.00",
+    "explicacion": "1,345 × 6 ÷ 5. No incluye la apuesta original."
+  },
+  {
+    "id": "p65-1835",
+    "categoria": "calculo",
+    "pregunta": "Ganancia 6:5 de $1,835:",
+    "respuesta": "$2,202.00",
+    "explicacion": "1,835 × 6 ÷ 5. No incluye la apuesta original."
+  },
+  {
+    "id": "p65-2000",
+    "categoria": "calculo",
+    "pregunta": "Ganancia 6:5 de $2,000:",
+    "respuesta": "$2,400.00",
+    "explicacion": "2,000 × 6 ÷ 5. No incluye la apuesta original."
+  }
+]

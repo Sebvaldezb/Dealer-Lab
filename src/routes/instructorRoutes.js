@@ -1,0 +1,13 @@
+const router=require('express').Router();
+const noStoreAcademico = require('../middlewares/noStoreAcademico.js');
+router.use(noStoreAcademico);
+const {autenticar,autorizar}=require('../middlewares/authMiddleware.js');
+const c=require('../controllers/instructorControllers.js');
+router.use(autenticar,autorizar('administrador'));
+router.get('/blackjack/participantes',c.listar);
+router.get('/blackjack/participantes/:id',c.perfil);
+router.get('/blackjack/participantes/:id/evaluaciones/:evaluacion',c.evaluacion);
+router.get('/holdem/participantes',c.listar);
+router.get('/holdem/participantes/:id',c.perfilHoldem);
+router.get('/holdem/participantes/:id/evaluaciones/:evaluacion',c.evaluacionHoldem);
+module.exports=router;

@@ -1,0 +1,5 @@
+Baraja clásica: Vector Playing Cards, Byron Knoll y colaboradores.
+Fuente: https://github.com/notpeter/Vector-Playing-Cards
+Licencia declarada por el repositorio: dominio público (WTFPL alternativa donde no se reconozca).
+Referencia del autor: https://byronknoll.blogspot.com/2011/03/vector-playing-cards.html
+Las 52 caras se descargan con scripts/instalarBaraja.ps1. Reverso morado: recurso propio DealerLab.

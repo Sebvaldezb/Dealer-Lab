@@ -1,0 +1,20 @@
+<?xml version='1.0' encoding='utf-8'?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 185" width="240" height="185" font-family="Arial, sans-serif">
+  <circle cx="120" cy="92" r="86" fill="#7839D2" opacity=".13" />
+  <circle cx="120" cy="92" r="65" fill="none" stroke="#A78BFA" stroke-opacity=".2" />
+  <g transform="translate(55 22) rotate(-14 43 62)">
+    <rect width="86" height="124" rx="9" fill="#F5F3FA" stroke="#E7E3EF" />
+    <text x="10" y="22" font-size="17" font-weight="bold" fill="#18142C">A</text>
+    <path d="M43 36 C33 49 18 56 23 69 C27 80 40 76 42 69 L35 88 H51 L44 69 C52 80 65 76 65 65 C65 54 50 44 43 36Z" fill="#18142C" />
+  </g>
+  <g transform="translate(107 32) rotate(14 43 62)">
+    <rect width="86" height="124" rx="9" fill="#7839D2" stroke="#A78BFA" stroke-width="2" />
+    <rect x="7" y="7" width="72" height="110" rx="5" fill="none" stroke="#A78BFA" />
+    <path d="M43 31 L64 62 L43 93 L22 62Z" fill="#A78BFA" opacity=".8" />
+    <path d="M43 44 L55 62 L43 80 L31 62Z" fill="#18142C" />
+  </g>
+  <ellipse cx="47" cy="155" rx="24" ry="9" fill="#7839D2" stroke="#A78BFA" stroke-width="2" />
+  <ellipse cx="47" cy="147" rx="24" ry="9" fill="#7839D2" stroke="#A78BFA" stroke-width="2" />
+  <ellipse cx="47" cy="139" rx="24" ry="9" fill="#7839D2" stroke="#A78BFA" stroke-width="2" />
+  <ellipse cx="47" cy="139" rx="15" ry="5" fill="none" stroke="#D8C8F4" />
+</svg>

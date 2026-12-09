@@ -1,0 +1,26 @@
+'use strict';
+const {test}=require('node:test');
+const assert=require('node:assert/strict');
+const C=require('../src/controllers/evaluacionPracticaControllers.js');
+const E=require('../src/services/evaluacionPractica.js');
+const F=require('../src/services/evaluacionFisica.js');
+const P=require('../src/services/perfilCompetencias.js');
+const M=require('../src/services/entrenamientoMotor.js');
+// Simulador transaccional: rollback descarta modificaciones; no sustituye MySQL real.
+function db({actor={id_usuario:7,rol:'participante',activo:1},rows=[],now=200000,failCommit=false}={}){
+ let durable=structuredClone(rows),working,events=[];
+ const c={beginTransaction(cb){working=structuredClone(durable);events.push('begin');cb()},commit(cb){events.push('commit');if(failCommit)return cb(Error('commit simulado'));durable=structuredClone(working);cb()},rollback(cb){events.push('rollback');working=undefined;cb()},query(s,a,cb){try{events.push(s);let r;if(s.startsWith('SELECT id_usuario,rol,activo FROM usuarios'))r=actor?[actor]:[];
+ else if(s.startsWith('SELECT CAST(UNIX_TIMESTAMP'))r=[{ahora:now}];
+ else if(s.startsWith('SELECT id_evaluacion'))r=working.filter(x=>x.u===a[0]&&(s.includes('cerrada=0')?!x.cerrada:s.includes('cerrada=1')?!!x.cerrada:x.id_evaluacion===a[1])).sort((a,b)=>b.id_evaluacion-a.id_evaluacion).map(x=>({...x}));
+ else if(s.startsWith('SELECT COUNT(*) usados'))r=[{usados:working.filter(x=>x.u===a[0]&&x.modo===a[1]&&x.version===a[2]).length}];
+ else if(s.startsWith('UPDATE evaluacion_practica_intentos')){const x=working.find(x=>x.id_evaluacion===a[2]&&x.u===a[3]);x.datos=a[0];x.cerrada=a[1];r={affectedRows:1}}
+ else throw Error('SQL no previsto: '+s);cb(null,r)}catch(e){cb(e)}}};
+ return {events,rows:()=>durable,async call(fn,body={},params={},id=7){const res={status(n){this.code=n;return this},json(x){this.data=x}};await C[fn]({usuario:{id_usuario:id},body,params,getConnection:cb=>cb(null,c)},res);return res}};
+}
+function intento(id,closed=false,u=7){const e=E.crear('pagos');e.inicioMs=1000;e.limiteMs=121000;if(closed)E.finalizar(e,'abandono',2000);return {id_evaluacion:id,u,modo:'pagos',version:1,cerrada:Number(closed),datos:JSON.stringify(e)}}
+test('al alcanzar el límite, el 409 confirma el cierre del intento vencido',async()=>{const d=db({rows:[intento(1,true),intento(2,true),intento(3)]});const r=await d.call('iniciar',{modo:'pagos'});assert.equal(r.code,409);assert.equal(d.rows()[2].cerrada,1);assert.equal(JSON.parse(d.rows()[2].datos).cierre.motivo,'tiempo');assert.equal(d.events.at(-1),'commit');const p=P.resumen(d.rows().map(x=>({id:String(x.id_evaluacion),modo:x.modo,version:x.version,cerrada:x.cerrada,resultado:JSON.parse(x.datos).cierre})));assert.equal(p.global.evaluadas,1);assert.equal(p.global.promedio,0);assert.equal(p.global.pendientes,0)});
+test('fallo de commit no anuncia rechazo confirmado ni guarda el cierre',async()=>{const d=db({rows:[intento(1,true),intento(2,true),intento(3)],failCommit:true});assert.equal((await d.call('iniciar',{modo:'pagos'})).code,500);assert.equal(d.rows()[2].cerrada,0);assert.equal(d.events.at(-1),'rollback')});
+test('cada endpoint digital comprueba rol y cuenta activa',async()=>{for(const actor of [null,{rol:'administrador',activo:1},{rol:'participante',activo:0}])for(const fn of ['catalogo','iniciar','consultar','responder','cerrar']){const d=db({actor,rows:[intento(1)]});assert.equal((await d.call(fn,{modo:'pagos',orden:0,respuesta:0},{id:1})).code,403);assert.equal(d.events.at(-1),'rollback');assert.equal(d.events.filter(x=>typeof x==='string'&&x.includes('evaluacion_practica_intentos')).length,0)}});
+test('usuario activo no consulta, responde ni cierra un intento ajeno',async()=>{const d=db({rows:[intento(1,false,8)]});for(const fn of ['consultar','responder','cerrar'])assert.equal((await d.call(fn,{orden:0,respuesta:0},{id:1})).code,404);assert.equal(d.rows()[0].cerrada,0)});
+test('respuesta exactamente en el límite no cambia la nota ni el informe cerrado',async()=>{const d=db({rows:[intento(1)],now:121000});let a=await d.call('responder',{orden:0,respuesta:0},{id:1});assert.equal(a.code,200);assert.equal(a.data.resultado.motivo,'tiempo');assert.equal(a.data.contestadas,0);const saved=d.rows()[0].datos;await d.call('cerrar',{}, {id:1});assert.equal(d.rows()[0].datos,saved)});
+test('integración de 25 perfiles digitales y 8 físicos con calificación y cobertura',()=>{const d=Object.keys(E.catalogo).map((m,i)=>{const e=E.crear(m);e.inicioMs=0;e.limiteMs=1000000;e.preguntas.forEach((q,j)=>E.responder(e,j,M.solucion(q),j+1));return {id:String(i+1),modo:m,version:e.perfil.version,cerrada:1,resultado:JSON.stringify(e.cierre)}});const f=Object.values(F.catalogo).map((p,i)=>({id:String(i+1),modo:p.modo,version:p.version,estado:'evaluada',resultado:JSON.stringify({...F.calificar(p,{rubrica:p.criterios.map(()=>true),errores:0,notas:'',stacks:p.stacks,fichas:200},p.meta?91000:1000),evaluado_ms:i+100})}));const s=P.resumen(d,f);assert.equal(s.global.total,33);assert.equal(s.global.evaluadas,33);assert.equal(s.global.promedio,100);assert.equal(s.global.aprobadas,31);assert.equal(s.global.noAprobadas,2);assert.equal(s.global.cobertura,100);assert.equal(s.invalidos,0)});

@@ -1,0 +1,6 @@
+-- DealerLab 10.3. MySQL 8. No altera tablas anteriores.
+USE dealerlab_db;
+SET @tipo_usuario=(SELECT COLUMN_TYPE FROM information_schema.COLUMNS WHERE TABLE_SCHEMA=DATABASE() AND TABLE_NAME='usuarios' AND COLUMN_NAME='id_usuario');
+SET @ddl=CONCAT('CREATE TABLE IF NOT EXISTS evaluacion_fisica_intentos (id_fisica BIGINT UNSIGNED AUTO_INCREMENT PRIMARY KEY, id_usuario ',@tipo_usuario,' NOT NULL, id_instructor ',@tipo_usuario,' NOT NULL, solicitud CHAR(36) CHARACTER SET ascii COLLATE ascii_bin NOT NULL, modo VARCHAR(32) CHARACTER SET ascii NOT NULL, version INT UNSIGNED NOT NULL, estado ENUM(''en_curso'',''pendiente'',''evaluada'',''cancelada'') NOT NULL, inicio_ms BIGINT UNSIGNED NOT NULL, fin_ms BIGINT UNSIGNED NULL, datos JSON NOT NULL, UNIQUE KEY uq_fisica_solicitud(id_instructor,solicitud), INDEX idx_fisica_participante(id_usuario,id_fisica), INDEX idx_fisica_instructor(id_instructor,estado,id_fisica), CONSTRAINT fk_fisica_participante FOREIGN KEY(id_usuario) REFERENCES usuarios(id_usuario) ON DELETE RESTRICT, CONSTRAINT fk_fisica_instructor FOREIGN KEY(id_instructor) REFERENCES usuarios(id_usuario) ON DELETE RESTRICT) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4');
+PREPARE dl_stmt FROM @ddl; EXECUTE dl_stmt; DEALLOCATE PREPARE dl_stmt;
+SHOW COLUMNS FROM evaluacion_fisica_intentos;

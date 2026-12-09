@@ -15,7 +15,7 @@ Proyecto académico Full Stack · Programación Web · Instituto Tecnológico de
 ![MySQL 8](https://img.shields.io/badge/MySQL-8.0-4479A1?style=flat-square&logo=mysql&logoColor=white)
 ![Docker Compose](https://img.shields.io/badge/Docker-Compose-2496ED?style=flat-square&logo=docker&logoColor=white)
 
-[Conoce DealerLab](#acerca-de-dealerlab) · [Instalación para el docente](#instalación-para-el-docente) · [Arquitectura](#arquitectura) · [Pruebas](#pruebas-y-evidencias)
+[Conoce DealerLab](#acerca-de-dealerlab) · [Galería](#vista-de-la-aplicación) · [Instalación para el docente](#instalación-para-el-docente) · [Arquitectura](#arquitectura) · [Pruebas](#pruebas-y-evidencias)
 
 </div>
 
@@ -47,27 +47,37 @@ La aplicación está dirigida a participantes e instructores. Su desarrollo apli
 
 ## Vista de la aplicación
 
-La galería de interfaces se incorporará con capturas reales de la versión instalada. El [plan de capturas](docs/screenshots/GUIA_CAPTURAS.md) indica las pantallas y nombres de archivo.
+Capturas reales de DealerLab V1.0 en la instalación local de demostración.
 
-<!-- GALERIA: sustituir el párrafo anterior por este bloque (sin los delimitadores del comentario) cuando existan las ocho capturas.
+### Inicio de sesión
 
-### Inicio y paneles
+<div align="center">
+  <img src="docs/screenshots/01-login.png" alt="Pantalla de inicio de sesión de DealerLab" width="100%" />
+</div>
 
-| Inicio de sesión | Dashboard del participante |
+### Paneles y academia
+
+| Dashboard del participante | Panel administrativo |
 | :---: | :---: |
-| ![Inicio de sesión de DealerLab](docs/screenshots/01-login.png) | ![Dashboard del participante](docs/screenshots/02-dashboard-participante.png) |
-| **Academia** | **Administración** |
-| ![Academia](docs/screenshots/03-academia.png) | ![Panel de administración](docs/screenshots/04-administracion.png) |
+| ![Dashboard del participante](docs/screenshots/02-dashboard-participante.png) | ![Panel administrativo](docs/screenshots/04-administracion.png) |
+| **Academia** | **Entrenador de pagos 3:2** |
+| ![Academia](docs/screenshots/03-academia.png) | ![Entrenador de pagos](docs/screenshots/06-pagos-blackjack.png) |
 
-### Entrenamiento y evaluación
+### Simulador profesional de Blackjack
 
-| Simulador profesional de Blackjack | Entrenador de pagos 3:2 |
+Mesa de siete posiciones, con apuestas simuladas, fichas, jugadores virtuales y procedimientos de dealer.
+
+<div align="center">
+  <img src="docs/screenshots/05-simulador-blackjack.png" alt="Mesa profesional de Blackjack en fase de apuestas" width="100%" />
+</div>
+
+### Evaluación y seguimiento
+
+| Evaluación digital | Historial y estadísticas |
 | :---: | :---: |
-| ![Simulador de Blackjack](docs/screenshots/05-simulador-blackjack.png) | ![Entrenador de pagos](docs/screenshots/06-pagos-blackjack.png) |
-| **Evaluación digital** | **Historial y estadísticas** |
 | ![Evaluación digital](docs/screenshots/07-evaluacion.png) | ![Historial y estadísticas](docs/screenshots/08-rendimiento.png) |
 
-FIN GALERIA -->
+---
 
 ## Instalación para el docente
 
